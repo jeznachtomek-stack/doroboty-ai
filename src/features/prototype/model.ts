@@ -123,6 +123,27 @@ const applicationSchema = z.object({
     .min(1)
     .max(30),
 });
+/** P9: one reservation offer per company (unit as in test T3 and the Q2.2 repeat-purchase definition). */
+export const RESERVATION_DEPOSIT_PLN = 320;
+export const declineReasons = ["no_role", "other_channel", "weak_candidates", "other"] as const;
+export type DeclineReason = (typeof declineReasons)[number];
+export const declineReasonLabels: Record<DeclineReason, string> = {
+  no_role: "Nie mam kolejnej roli",
+  other_channel: "Szukam innym kanałem",
+  weak_candidates: "Kandydaci byli słabi",
+  other: "Inny powód",
+};
+const reservationSchema = z.object({
+  companyId: id,
+  jobId: id,
+  trigger: z.enum(["continued", "day21"]),
+  offeredAt: z.iso.datetime(),
+  status: z.enum(["offered", "reserved", "declined"]),
+  reason: z.enum(declineReasons).nullable(),
+  reasonText: text,
+  decidedAt: z.iso.datetime().nullable(),
+});
+export type Reservation = z.infer<typeof reservationSchema>;
 const draftSchema = z.object({
   candidateId: id,
   jobId: id,
@@ -140,6 +161,8 @@ export const stateSchema = z
     applications: z.array(applicationSchema).max(2000),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
+    // Optional for version-1 saves created before P9.
+    reservations: z.array(reservationSchema).max(200).default([]),
   })
   .superRefine((s, ctx) => {
     const problem = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -184,6 +207,20 @@ export const stateSchema = z
         if (after.at < before.at) problem("Invalid event order");
       }
     }
+    const reservationCompanies = new Set<string>();
+    for (const r of s.reservations) {
+      if (
+        !companyIds.has(r.companyId) ||
+        jobs.get(r.jobId)?.companyId !== r.companyId ||
+        reservationCompanies.has(r.companyId)
+      )
+        problem("Invalid reservation reference");
+      reservationCompanies.add(r.companyId);
+      if ((r.status === "offered") !== (r.decidedAt === null))
+        problem("Invalid reservation decision");
+      if (r.status !== "declined" && (r.reason !== null || r.reasonText !== ""))
+        problem("Invalid reservation reason");
+    }
     for (const list of [s.saved, s.drafts]) {
       const pairs = new Set<string>();
       for (const item of list) {
@@ -213,7 +250,12 @@ export type Action =
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
-  | { type: "company"; name: string; description: string };
+  | { type: "company"; name: string; description: string }
+  | { type: "reservation_day21"; jobId: string }
+  | { type: "reservation_reserve" }
+  | { type: "reservation_decline"; reason: DeclineReason; text: string }
+  | { type: "reservation_reopen" }
+  | { type: "reservation_prepare"; applicationId: string };
 
 export function initialState(): State {
   const state = stateSchema.parse({
@@ -224,6 +266,7 @@ export function initialState(): State {
     applications: [],
     saved: [],
     drafts: [],
+    reservations: [],
   });
   const bob = state.people.find((x) => x.id === "candidate-marek")!;
   const job = state.jobs[0];
@@ -251,6 +294,32 @@ export function publishedJobs(state: State): JobWithCompany[] {
     .filter((x) => x.publicationStatus === "published")
     .map((job) => ({ ...job, company: state.companies.find((x) => x.id === job.companyId)! }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+/**
+ * The single rule for when P9 shows the reservation offer: the first application of a company
+ * moved to „Kolejny etap” (continued), or the simulated 21st day after publication. Once per company.
+ */
+function offerReservation(
+  s: State,
+  companyId: string,
+  jobId: string,
+  trigger: Reservation["trigger"],
+  now: string,
+) {
+  if (s.reservations.some((x) => x.companyId === companyId)) return;
+  s.reservations.push({
+    companyId,
+    jobId,
+    trigger,
+    offeredAt: now,
+    status: "offered",
+    reason: null,
+    reasonText: "",
+    decidedAt: null,
+  });
+}
+export function companyReservation(state: State, companyId: string | undefined) {
+  return state.reservations.find((x) => x.companyId === companyId);
 }
 export function currentPerson(state: State) {
   return state.people.find((x) => x.id === state.activePersonId);
@@ -335,6 +404,8 @@ export function transition(
     }
     application.stage = stage;
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
+    if (stage === "continued")
+      offerReservation(s, application.companyId, application.jobId, "continued", now);
   } else if (action.type === "publish") {
     const p = employer();
     const job = jobSchema.parse(action.job);
@@ -344,6 +415,49 @@ export function transition(
       if (s.jobs[index].companyId !== p.companyId) fail("Nie można zmienić tej oferty.");
       s.jobs[index] = job;
     } else s.jobs.unshift(job);
+  } else if (action.type.startsWith("reservation_")) {
+    const p = employer();
+    const companyId = p.companyId!;
+    const record = () =>
+      companyReservation(s, companyId) ?? fail("Oferta rezerwacji nie jest jeszcze dostępna.");
+    if (action.type === "reservation_day21") {
+      const job = s.jobs.find((x) => x.id === action.jobId && x.companyId === companyId);
+      if (!job) return fail("Nie znaleziono oferty.");
+      offerReservation(s, companyId, job.id, "day21", now);
+    } else if (action.type === "reservation_reserve") {
+      const r = record();
+      if (r.status !== "offered") fail("Decyzja jest już zapisana.");
+      Object.assign(r, { status: "reserved", reason: null, reasonText: "", decidedAt: now });
+    } else if (action.type === "reservation_decline") {
+      const r = record();
+      if (r.status !== "offered") fail("Decyzja jest już zapisana.");
+      Object.assign(r, {
+        status: "declined",
+        reason: z.enum(declineReasons).parse(action.reason),
+        reasonText: action.reason === "other" ? text.parse(action.text) : "",
+        decidedAt: now,
+      });
+    } else if (action.type === "reservation_reopen") {
+      Object.assign(record(), { status: "offered", reason: null, reasonText: "", decidedAt: null });
+    } else if (action.type === "reservation_prepare") {
+      // Prototype scenario: the application waits at „Pierwsza rozmowa odbyta” and the company has no offer yet.
+      const application = s.applications.find(
+        (x) => x.id === action.applicationId && x.companyId === companyId,
+      );
+      if (!application) return fail("Nie znaleziono aplikacji.");
+      const first = application.events[0];
+      const at = first.at > now ? first.at : now;
+      application.events = [
+        first,
+        ...(["reviewed", "interview_invited", "first_conversation_held"] as const).map((stage) => ({
+          stage,
+          at,
+          note: "",
+        })),
+      ];
+      application.stage = "first_conversation_held";
+      s.reservations = s.reservations.filter((x) => x.companyId !== companyId);
+    }
   } else if (action.type === "company") {
     const p = employer();
     Object.assign(

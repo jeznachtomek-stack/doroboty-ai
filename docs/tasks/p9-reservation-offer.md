@@ -1,6 +1,6 @@
 # P9: reservation offer for the next recruitment (recruiter path)
 
-Status: decisions recorded; visual directions in review (no product code yet). Branch `p9-oferta-rezerwacji` from `design-system`.
+Status: recruiter path built (direction B), verified locally; caretaker panel not started. Branch `p9-oferta-rezerwacji` from `design-system`.
 
 ## Intent
 
@@ -38,3 +38,31 @@ Scope: recruiter path only. The caretaker panel (manual shortlist, Wizard of Oz)
 5. **Status after the decision** in „Moje oferty” and on the overview, as a state (outline + icon + word), never a category colour.
 6. **Detection:** all three (visible terms + confirmation checkbox, two moderator questions, local event log). The log is exportable to a JSON file and visible only under `?debug`.
 7. **Decline:** after a decline the offer does not come back for the company; „Zmień decyzję” returns to the offer.
+
+## Visual direction
+
+Three mockups from the skill (A decision card, B „Za co płacisz”, C timeline). Tomasz chose **B**, with one change: in the card „Jeśli nie opublikujesz w ciągu 90 dni: zaliczka przepada” (the deadline sits next to „przepada”). Recorded in the skill recipe (`references/screens.md`, P9).
+
+## Implementation
+
+- Model (`model.ts`): `reservations` (optional for version-1 saves, default `[]`), one per company; validation of references, decision and reason. The single trigger rule `offerReservation` runs on the first application moved to `continued` and on the simulated day 21. Actions `reservation_day21`, `reservation_reserve`, `reservation_decline`, `reservation_reopen`, `reservation_prepare` (test scenario: application back to „Pierwsza rozmowa odbyta”, company offer cleared).
+- Screen (`reservation.tsx`): route `/app/oferty/:id/kolejna-rekrutacja`, direction B, seven states, simulated save (700 ms), save error with retry keeping the user's choice, focus moved to each new state's heading or alert.
+- Entry A: info alert with a link on the process sheet once the application is at „Kolejny etap” and the company offer waits for a decision. Entry in „Moje oferty” on the triggering job until a decision; afterwards a state badge there and on the overview.
+- `?debug`: state switcher 1–7, „Przygotuj scenariusz”, „Symuluj 21. dzień”, „Następny zapis zakończy się błędem”, local event log (`doroboty.p9.events.v1`, outside the scenario state) with JSON export.
+- Styles: `.dr-status`, `.dr-alert`, `.dr-fields`, `.dr-choice` and `.p9-*` in `src/app/miami.css`, from the skill tokens.
+
+## Test scenario (moderator)
+
+1. As Karolina Wiśniewska open `#/app/oferty/20000000-0000-4000-8000-000000000001/kolejna-rekrutacja?debug`, „Wyczyść” the log, „Przygotuj scenariusz”.
+2. Task for the participant: „Zakończyłaś rozmowy na AI Product Manager. Marek Nowak przechodzi dalej. Zapisz to w panelu i zobacz, co proponuje portal. Zdecyduj.” Start on Kandydaci → Marek Nowak; the participant clicks „Kolejny etap”.
+3. Expected result: the info alert appears; the participant opens the offer and either reserves (confirmation with the non-refundable checkbox → „Rezerwacja przyjęta”) or declines with a reason („Zapisaliśmy Twoją odpowiedź”). The state is visible in „Moje oferty” and on the overview.
+4. After the task, without the screen: „Za co zapłaciłeś/zapłaciłaś 320 zł?” and „Co się stanie z zaliczką, jeśli nie opublikujesz kolejnej oferty?”. A wrong or unsure answer = the observation.
+5. Export the log (JSON) to the session notes.
+
+Simulated: payment, the shortlist (made by hand by the caretaker, not built), the clock (day 21), the save delay and save error. Real in the browser: the trigger on „Kolejny etap”, decisions and reasons saved in local state, the once-per-company rule, the event log. No AI is used on this path.
+
+## Verification (2026-12-03, Node 22 sandbox)
+
+- `format:check`, `lint`, `typecheck`, 31 unit tests (4 new for P9), `verify:packet`, `build`, 38 Chromium journeys (34 existing unchanged + 4 new in `tests/e2e/p9-reservation.spec.ts`: reservation path, decline/error/retry/log, all seven states at 1440 and 390 px with axe WCAG 2 A/AA on the offer).
+- Skill checklist: `check_style.py` 0 errors; one visible primary per state; no horizontal overflow; cyan focus ring on every tab stop (25 at 1440, 24 at 390); category colours not used for states; payment labelled „Prototyp · płatność symulowana”.
+- Screenshots of all seven states at 1440 and 390 px (debug panel hidden for the images) and the scenario steps.

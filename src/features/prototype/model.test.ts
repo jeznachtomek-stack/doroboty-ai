@@ -139,3 +139,94 @@ describe("coherent browser scenario", () => {
     ).toThrow();
   });
 });
+
+describe("P9 reservation offer", () => {
+  const employer = () => as(initialState(), "employer-brightlabs");
+  const moveTo = (s: State, stages: Parameters<typeof transition>[1][]) =>
+    stages.reduce(
+      (acc, action, index) => transition(acc, action, `2026-12-0${index + 1}T10:00:00.000Z`),
+      s,
+    );
+  const toContinued = ["reviewed", "interview_invited", "first_conversation_held", "continued"].map(
+    (stage) => ({
+      type: "stage" as const,
+      applicationId: "application-example",
+      stage: stage as "reviewed",
+      note: "",
+    }),
+  );
+
+  it("offers the reservation once per company at the first „Kolejny etap”", () => {
+    const before = moveTo(employer(), toContinued.slice(0, 3));
+    expect(before.reservations).toEqual([]);
+    const s = moveTo(employer(), toContinued);
+    expect(s.reservations).toHaveLength(1);
+    expect(s.reservations[0]).toMatchObject({
+      companyId: "10000000-0000-4000-8000-000000000001",
+      jobId: s.jobs[0].id,
+      trigger: "continued",
+      status: "offered",
+    });
+    const again = transition(s, { type: "reservation_day21", jobId: s.jobs[3].id });
+    expect(again.reservations).toEqual(s.reservations);
+  });
+
+  it("records a reservation, a decline with reason and a changed decision", () => {
+    const s = moveTo(employer(), toContinued);
+    const reserved = transition(s, { type: "reservation_reserve" }, time);
+    expect(reserved.reservations[0]).toMatchObject({ status: "reserved", decidedAt: time });
+    expect(() => transition(reserved, { type: "reservation_reserve" })).toThrow();
+    const reopened = transition(reserved, { type: "reservation_reopen" });
+    expect(reopened.reservations[0]).toMatchObject({ status: "offered", decidedAt: null });
+    const declined = transition(reopened, {
+      type: "reservation_decline",
+      reason: "other",
+      text: "Rekrutujemy przez agencję",
+    });
+    expect(declined.reservations[0]).toMatchObject({
+      status: "declined",
+      reason: "other",
+      reasonText: "Rekrutujemy przez agencję",
+    });
+    const plain = transition(transition(declined, { type: "reservation_reopen" }), {
+      type: "reservation_decline",
+      reason: "no_role",
+      text: "ignored",
+    });
+    expect(plain.reservations[0]).toMatchObject({ reason: "no_role", reasonText: "" });
+  });
+
+  it("keeps candidates, other companies and missing offers out", () => {
+    const s = employer();
+    expect(() => transition(s, { type: "reservation_reserve" })).toThrow();
+    const candidate = as(moveTo(employer(), toContinued), "candidate-anna");
+    expect(() => transition(candidate, { type: "reservation_reserve" })).toThrow();
+    const northstar = as(moveTo(employer(), toContinued), "employer-northstar");
+    expect(() => transition(northstar, { type: "reservation_reserve" })).toThrow();
+    expect(() =>
+      transition(northstar, { type: "reservation_day21", jobId: s.jobs[0].id }),
+    ).toThrow();
+  });
+
+  it("prepares the test scenario and accepts version-1 saves without reservations", () => {
+    const s = transition(moveTo(employer(), toContinued), {
+      type: "reservation_prepare",
+      applicationId: "application-example",
+    });
+    const app = s.applications[0];
+    expect(app.stage).toBe("first_conversation_held");
+    expect(app.events.map((x) => x.stage)).toEqual([
+      "submitted",
+      "reviewed",
+      "interview_invited",
+      "first_conversation_held",
+    ]);
+    expect(s.reservations).toEqual([]);
+    const legacy: Record<string, unknown> = structuredClone(initialState());
+    delete legacy.reservations;
+    expect(stateSchema.parse(legacy).reservations).toEqual([]);
+    const broken = structuredClone(moveTo(employer(), toContinued));
+    broken.reservations.push({ ...broken.reservations[0] });
+    expect(() => stateSchema.parse(broken)).toThrow();
+  });
+});
