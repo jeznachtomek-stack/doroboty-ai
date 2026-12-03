@@ -272,7 +272,7 @@
 }
 .pp-employer-copy {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 25px;
   margin-top: 24px;
@@ -281,11 +281,6 @@
   font-size: 14px;
   line-height: 1.8;
   color: var(--pp-muted);
-}
-.pp-employer-copy > img {
-  width: 180px;
-  height: 145px;
-  object-fit: contain;
 }
 .pp-offer-related {
   margin-top: 50px;
@@ -372,14 +367,6 @@
   .pp-offer-employer {
     padding: 28px;
   }
-  .pp-employer-copy {
-    grid-template-columns: minmax(0, 1fr) 120px;
-    gap: 18px;
-  }
-  .pp-employer-copy > img {
-    width: 120px;
-    height: 120px;
-  }
 }
 @media (max-width: 850px) {
   .pp-offer-grid {
@@ -432,9 +419,6 @@
   }
   .pp-employer-copy {
     grid-template-columns: 1fr;
-  }
-  .pp-employer-copy > img {
-    display: none;
   }
   .pp-offer-related .pp-job-card {
     grid-template-columns: 65px minmax(0, 1fr) 228px;
@@ -576,13 +560,6 @@
     grid-template-columns: 1fr 90px;
     gap: 12px;
     margin-top: 22px;
-  }
-  .pp-employer-copy > img {
-    display: block;
-    width: 90px;
-    height: 100px;
-    align-self: start;
-    margin-top: 5px;
   }
   .pp-employer-copy > div > p {
     font-size: 13px;

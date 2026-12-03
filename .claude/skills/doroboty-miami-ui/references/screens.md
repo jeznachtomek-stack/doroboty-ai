@@ -21,7 +21,7 @@ Każdy przepis podaje: cel ekranu, układ (desktop ≥ 960 px i telefon), sekcje
 3. Lista: kolumna `.dr-row`, gap 12 px, maksymalna szerokość 880 px (czytelna długość wiersza; reszta szerokości zostaje pusta, nie rozciągaj wierszy na 1280 px).
 4. Pod listą: `.dr-btn--secondary` „Pokaż więcej ofert” + `.dr-mono .dr-muted` „Pokazano 20 z 128”.
 
-**Wiersz oferty** (`.dr-row` z `data-cat`): chip kategorii + data dodania (mono micro) → tytuł `dr-h3` z `.dr-row-link` → firma i widełki (`dr-small dr-muted`) → metadane z ikonami (lokalizacja, tryb, poziom). Opcjonalnie po prawej `.dr-btn--secondary .dr-btn--sm` „Zapisz” (z-index ponad linkiem).
+**Wiersz oferty** (`.dr-row` z `data-cat`): chip kategorii + data dodania (mono micro) → tytuł `dr-h3` z `.dr-row-link` → firma (`dr-small dr-muted`) i widełki w obrysie 2 px `--dr-line-mid`, tekst ink, promień 4 px (nigdy różowe) → metadane z ikonami (lokalizacja, tryb, poziom). Opcjonalnie po prawej `.dr-btn--secondary .dr-btn--sm` „Zapisz” (z-index ponad linkiem).
 
 **Telefon:** pasek filtrów w kolumnie, wiersze na pełną szerokość, padding wiersza 14/16.
 

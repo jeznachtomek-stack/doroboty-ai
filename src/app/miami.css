@@ -27,6 +27,7 @@ main h1 {
   transform: skewX(-7deg);
   transform-origin: 0 100%;
   max-width: calc(100% - 0.6em);
+  text-wrap: balance;
   padding: 0.16em 0.1em 0.1em 0;
   margin-block: -0.16em -0.1em;
 }
@@ -49,22 +50,27 @@ main h3,
   color: var(--dr-ink);
 }
 
-/* Brand in the header: gradient word like the landing. */
-header a[aria-label="DoRoboty.ai — strona główna"] {
+/* Brand word: gradient and skew like the landing nav, in the public header and the workspace. */
+.dr-brand-word {
+  display: inline-block;
   font-family: var(--font-display);
   font-weight: 900;
   font-stretch: 68%;
   text-transform: uppercase;
   letter-spacing: -0.01em;
-}
-header a[aria-label="DoRoboty.ai — strona główna"] > span:last-child {
-  display: inline-block;
   background: var(--dr-sunset);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
   filter: drop-shadow(2px 2px 0 var(--dr-deep));
   transform: skewX(-7deg);
+  padding-inline-end: 0.08em;
+}
+.sidebar .brand,
+.mobile-header .brand {
+  font-size: 24px;
+  letter-spacing: 0;
 }
 header:has([aria-label="Główna nawigacja"]) {
   background: rgba(18, 10, 42, 0.82);
@@ -224,4 +230,56 @@ footer {
     transform: skewX(-4deg);
     max-width: calc(100% - 1em);
   }
+}
+
+/* Salary is a fact, not an action: never pink.
+   Lists: calm outline + ink text. Offer card: flat big number (.dr-num--flat). */
+.pp-salary-tag {
+  background: transparent;
+  color: var(--dr-ink);
+  box-shadow: inset 0 0 0 2px var(--dr-line-mid);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pp-offer-action-card .pp-offer-pay .pp-salary-tag {
+  box-shadow: none;
+  padding: 0.08em 0 0;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: clamp(32px, 2.8vw, 40px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+/* No illustrations: the list intro closes as an editorial row (title left, lead right). */
+@media (min-width: 1101px) {
+  .pp-intro-grid {
+    grid-template-columns: max-content minmax(0, 30em);
+    justify-content: space-between;
+    align-items: end;
+    padding-block: 32px 24px;
+  }
+  .pp-intro-copy {
+    display: contents;
+  }
+  .pp-intro-copy h1 {
+    max-width: none;
+  }
+  .pp-intro-copy > p {
+    margin: 0 0 0.4em;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+/* Offer terms: labels as mono metadata, like the dt fields on the landing card. */
+.pp-offer-terms dt {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
 }

@@ -51,6 +51,8 @@ Tło zawsze ciemne (`--dr-night` #120A2A), powierzchnie `--dr-night-2` #1D1240. 
 
 Dlaczego tak ostro: kolory kategorii są jasne i nasycone, więc zieleń Apply łatwo pomylić z „sukcesem”, a żółć Build z „uwagą”. Rozdzielamy je dwa razy: osobnym odcieniem i **formą**. Kategoria to zawsze wypełniony prostokąt bez ikony; stan to zawsze obrys + ikona + słowo, nigdy sam kolor. Kto nie rozróżnia kolorów, i tak przeczyta słowo.
 
+**Widełki płacowe to fakt, nie akcja: nigdy różowe** (róż zostaje tylko dla akcji). Na liście: obrys 2 px `--dr-line-mid`, tekst ink (15,7:1 na night-2), promień 4 px, cyfry tabelaryczne. W karcie szczegółów: duża liczba `.dr-num--flat` (Archivo 900, szerokość 70%, ink, bez tła i bez gradientu), w jednej linii.
+
 Nie wprowadzaj nowych kolorów. Przezroczystości bierz z tokenów (`--dr-line`, `--dr-line-mid`, `--dr-line-soft`, `--dr-*-bg`). Gradient `--dr-sunset` tylko w tytule strony, dużej liczbie i znaku.
 
 ## Typografia
@@ -76,6 +78,7 @@ Mono wersalikami znaczy „metadane”, nie treść: daty, etykiety pól, liczni
 - **Rytm odstępów** (skala `--dr-s-*`: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64): etykieta → pole 8; między polami 20; nagłówek sekcji → treść 12; między sekcjami 40; padding karty 20 (telefon 16); padding wiersza 16/20; od nawigacji do treści 40.
 - **Szerokość czytania:** akapit max ~68 znaków; lista ofert max 880 px; ekran decyzji (P9) max 720 px.
 - **Siatki:** szczegóły `8fr / 4fr` (gap 40); poniżej 960 px wszystko w jednej kolumnie. Akcje na telefonie w kolumnie, przycisk główny na pełną szerokość.
+- **Bez ilustracji:** w aplikacji nie ma rysowanych postaci, zdjęć dekoracyjnych ani tła ze słońcem i palmami. Nagłówek strony domyka się sam: od 1100 px tytuł po lewej, lead i akcje po prawej (dwie kolumny, wyrównane do dołu); poniżej jedna kolumna. Nie zostawiaj pustej kolumny po usuniętej grafice.
 - **Gęstość:** jeden obiekt z konturem cyjan na widok (karta akcji / oferty). Elementy powtarzane (wiersze) mają spokojny obrys `--dr-line-mid`, cyjan dopiero na hover/focus. Ilustracji tła (słońce, palmy, siatka) w aplikacji nie ma.
 
 ## Przyciski
@@ -130,6 +133,7 @@ Uruchom i przejdź po kolei. Każdy punkt sprawdzasz na zrzucie albo w kodzie, n
 
 - [ ] Jeden widoczny przycisk główny w każdym stanie.
 - [ ] Kolor kategorii tylko jako znacznik kategorii; żaden stan nie jest zielony/żółty/fioletowy z palety kategorii.
+- [ ] Róż tylko na akcji: widełki, chipy, tła kart i wierszy nie są różowe. Brak ilustracji i pustych kolumn po nich.
 - [ ] Każdy stan (sukces, ostrzeżenie, błąd, informacja) ma ikonę + słowo + obrys.
 - [ ] Listy, formularze, karty: bez pochylenia i poświaty.
 - [ ] Odstępy z skali `--dr-s-*`; szerokości czytania zachowane.
@@ -146,6 +150,7 @@ Uruchom i przejdź po kolei. Każdy punkt sprawdzasz na zrzucie albo w kodzie, n
 - Nie pochylaj i nie podświetlaj pól, wierszy, chipów, alertów.
 - Nie używaj koloru kategorii jako stanu ani koloru stanu bez ikony i słowa.
 - Nie przenoś do aplikacji elementów opowieści landingu: HUD misji, gwiazdki „Poziom poszukiwań”, neon Yellowtail, słońce i palmy.
+- Nie wstawiaj ilustracji (w tym postaci z archiwalnego Poster People) i nie koloruj widełek płacowych na różowo.
 - Nie raportuj „gotowe” bez punktu B checklisty.
 
 ## Jak uruchomić przy następnym zadaniu

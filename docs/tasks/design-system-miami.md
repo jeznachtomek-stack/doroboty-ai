@@ -31,8 +31,14 @@ Replace the Poster People visuals with DoRoboty „Noc w Miami ’86”, the sty
 
 ## Open findings
 
-- Poster People illustrations (people art) are still shown on the home and list intro; the Miami skill has no illustrations. Decide whether to remove or replace them.
-- The workspace header shows the plain „DoRoboty.ai” brand, not the gradient word.
 - The yellow Match Score band uses a mix of warning and success; check readability with real scores.
 - Workspace, records and application screens were re-themed through tokens and checked only at a glance; run the skill checklist on them when they are next changed.
 - FEATURES.md reviewed: no behaviour change, no update needed.
+
+## Review round 1 (2026-12-03)
+
+- Removed the Poster People people illustration from the home intro, the list intro and the offer employer section. Home intro is a two-column row from `lg` (title left, lead and actions right); list intro from 1101 px (title left, lead right). No empty column remains.
+- Brand word (`.dr-brand-word`) has the sunset gradient in the public header and in the workspace sidebar and mobile header.
+- Salary is no longer pink: list tag is a 2 px `--dr-line-mid` outline with ink text (15.7:1 on `#1d1240`); the offer card shows a flat big number (Archivo 900, 70% width, ink, single line at 320–1440 px).
+- Focus ring uses the full cyan `--ring` (was 50% alpha on links). Offer term labels use mono metadata style.
+- E2E: only appearance values changed (salary font size and line height, one test title); 34 journeys pass.

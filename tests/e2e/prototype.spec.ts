@@ -578,7 +578,7 @@ test("desktop reset synchronizes search, category and facets with the URL", asyn
   );
 });
 
-test("canonical marketplace typography and search geometry match Poster People breakpoints", async ({
+test("canonical marketplace typography and search geometry match the Miami breakpoints", async ({
   page,
 }) => {
   for (const [width, title, card] of [
@@ -598,9 +598,9 @@ test("canonical marketplace typography and search geometry match Poster People b
     }
   }
   for (const [width, title, salary] of [
-    [1280, "64px", "24px"],
-    [850, "46px", "20px"],
-    [390, "47px", "25px"],
+    [1280, "64px", "35.84px"],
+    [850, "46px", "32px"],
+    [390, "47px", "32px"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty/ai-product-manager");
@@ -661,12 +661,12 @@ test("homepage surfaces and marketplace action type roles match the Miami design
     await expect(card).toHaveCSS("box-shadow", /rgba\(255, 240, 247, 0\.35\).*2px inset/);
   }
   for (const [width, searchSize, offerSize, payLine] of [
-    [1280, "14px", "14px", "34.8px"],
-    [1100, "14px", "13px", "31.9px"],
-    [850, "12px", "12px", "29px"],
-    [700, "12px", "14px", "36.25px"],
-    [600, "12px", "14px", "33.75px"],
-    [390, "12px", "14px", "33.75px"],
+    [1280, "14px", "14px", "32.256px"],
+    [1100, "14px", "13px", "28.8px"],
+    [850, "12px", "12px", "28.8px"],
+    [700, "12px", "14px", "28.8px"],
+    [600, "12px", "14px", "28.8px"],
+    [390, "12px", "14px", "28.8px"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty");

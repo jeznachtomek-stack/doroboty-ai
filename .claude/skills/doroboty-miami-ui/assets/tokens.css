@@ -241,6 +241,9 @@
   -webkit-text-fill-color: transparent;
   filter: var(--dr-shadow-title);
   transform: skewX(-7deg);
+  transform-origin: 0 100%; /* left edge stays aligned with the text */
+  max-width: calc(100% - 0.6em); /* room for the lean */
+  text-wrap: balance;
   padding: 0.16em 0.1em 0.1em 0;
   margin-block: -0.16em -0.1em; /* zapas na Ś, Ż, Ę */
 }
