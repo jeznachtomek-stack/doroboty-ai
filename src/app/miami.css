@@ -1,0 +1,227 @@
+/* DoRoboty „Noc w Miami ’86”: expressive layer.
+   Rules: skill .claude/skills/doroboty-miami-ui. Glow, skew and the sunset gradient only on
+   page titles, big numbers, the primary action and the brand. Everything else stays flat. */
+
+body {
+  background: var(--dr-night);
+  color: var(--dr-ink);
+}
+
+/* Page title: one per view. */
+main h1 {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 82%;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  background: var(--dr-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: var(--dr-shadow-title);
+  /* Skew from the bottom-left corner: the left edge stays aligned with the text,
+     the top leans right, so the width leaves room for the lean. */
+  transform: skewX(-7deg);
+  transform-origin: 0 100%;
+  max-width: calc(100% - 0.6em);
+  padding: 0.16em 0.1em 0.1em 0;
+  margin-block: -0.16em -0.1em;
+}
+
+/* Section and card headings: flat Archivo. */
+main h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 78%;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--dr-ink);
+}
+main h3,
+.pp-job-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.005em;
+  color: var(--dr-ink);
+}
+
+/* Brand in the header: gradient word like the landing. */
+header a[aria-label="DoRoboty.ai — strona główna"] {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 68%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+header a[aria-label="DoRoboty.ai — strona główna"] > span:last-child {
+  display: inline-block;
+  background: var(--dr-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0 var(--dr-deep));
+  transform: skewX(-7deg);
+}
+header:has([aria-label="Główna nawigacja"]) {
+  background: rgba(18, 10, 42, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--dr-pink);
+  box-shadow: 0 2px 18px rgba(255, 62, 165, 0.35);
+}
+footer {
+  background: var(--dr-deep);
+  border-top: 2px solid var(--dr-pink);
+  color: var(--dr-ink-2);
+}
+
+/* Primary action: pink pill, neon rim, skew and glow (landing CTA). */
+.dr-primary,
+.pp-primary {
+  border: 2px solid var(--dr-ink-neon);
+  border-radius: 999px;
+  background: var(--dr-pink);
+  color: var(--dr-night);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  box-shadow: var(--dr-glow-primary);
+  transform: skewX(-6deg);
+}
+.pp-offer-actions > .dr-primary {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.dr-primary:hover,
+.pp-primary:hover {
+  background: var(--dr-pink);
+  box-shadow: var(--dr-glow-primary-hover);
+  transform: skewX(-6deg) translateY(-2px);
+}
+
+/* Focus: cyan ring everywhere. */
+:focus-visible {
+  outline-color: var(--dr-cyan) !important;
+}
+
+/* Checked controls use structure cyan. */
+[data-slot="checkbox"][data-checked] {
+  background: var(--dr-cyan);
+  color: var(--dr-night);
+}
+
+/* Match Score: outlined band, text stays ink (state colours never fill). */
+.match-score {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px var(--band, var(--dr-line));
+  color: var(--dr-ink);
+  border-radius: var(--gui-radius-xs);
+}
+.match-score[data-score-band="red"] {
+  --band: var(--gui-match-red);
+}
+.match-score[data-score-band="orange"] {
+  --band: var(--gui-match-orange);
+}
+.match-score[data-score-band="yellow"] {
+  --band: var(--gui-match-yellow);
+}
+.match-score[data-score-band="green"] {
+  --band: var(--gui-match-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-primary:hover,
+  .pp-primary:hover {
+    transform: skewX(-6deg);
+  }
+}
+
+/* Category markers: filled colour, night text, never used as a state. */
+[data-cat="build"] {
+  --c: var(--dr-build);
+}
+[data-cat="apply"] {
+  --c: var(--dr-apply);
+}
+[data-cat="lead"] {
+  --c: var(--dr-lead);
+}
+.pp-job-category[data-cat] {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--c);
+  color: var(--dr-night);
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pp-category-tab[data-cat] {
+  box-shadow: inset 6px 0 0 var(--c);
+}
+.pp-category-tab.pp-selected[data-cat] {
+  background: var(--c);
+  color: var(--dr-night);
+}
+.pp-category-tab.pp-selected small {
+  color: color-mix(in srgb, var(--dr-night) 75%, transparent);
+}
+
+/* No highlighter bar under the gradient title. */
+.pp-intro-copy h1 span::before {
+  display: none;
+}
+.pp-offer-category[data-cat] {
+  border: 0;
+  border-radius: 4px;
+  background: var(--c);
+  color: var(--dr-night);
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The one object you act on per view (offer action card): cyan contour, still flat. */
+.pp-offer-action-card {
+  border-color: var(--dr-cyan);
+}
+
+/* Small labels read as metadata: mono caps, like the landing card fields. */
+.pp-offer-eyebrow,
+.pp-offer-date {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+
+/* Landing gutter (24px) on tablets so the signed-in navigation fits at 768px. */
+@media (max-width: 1024px) {
+  header:has([aria-label="Główna nawigacja"]) > div {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 1024px) {
+  nav[aria-label="Główna nawigacja"],
+  nav[aria-label="Główna nawigacja"] > div {
+    gap: 12px;
+  }
+}
+/* Long titles wrap to many lines on phones: a smaller lean keeps them inside the viewport. */
+@media (max-width: 560px) {
+  main h1 {
+    transform: skewX(-4deg);
+    max-width: calc(100% - 1em);
+  }
+}

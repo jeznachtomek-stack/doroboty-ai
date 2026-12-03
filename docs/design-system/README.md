@@ -1,5 +1,7 @@
 # DoRoboty.ai design system — project instructions
 
+> **Archived visual reference.** Since branch `design-system` (2026-12-03) the required visual direction is DoRoboty „Noc w Miami ’86” in the project skill [`.claude/skills/doroboty-miami-ui`](../../.claude/skills/doroboty-miami-ui/SKILL.md). This directory remains valid for component ownership, routes, state and focus rules; ignore its colour, typography and radius guidance.
+
 **Poster People v1.0.0 is the required visual reference for new and changed screens.** It is the accepted rounded, illustrated listing/offer system with Geist Serif headings. Use this directory before choosing page composition, typography, color or component treatment. The previous theme guidance has been removed at Wojtek's request.
 
 This directory contains the complete immutable 67-file v1 agent kit and the receiving project's active integration guidance. The React application now has a host adaptation, mapped in [IMPLEMENTATION.md](IMPLEMENTATION.md). Treat current code as implementation to verify, not a second visual authority or proof of full acceptance. Apply the reference within the user's task scope; installing or updating guidance alone does not initiate a redesign.
