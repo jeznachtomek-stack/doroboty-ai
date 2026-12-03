@@ -166,7 +166,7 @@ Landing nie ma systemu ikon. W aplikacji używaj tych inline SVG: obrys 2 px, `c
 Stany (każdy wariant): hover, active, focus (globalny pierścień cyjan), `disabled` (opacity .45, bez poświaty i pochylenia), ładowanie (`aria-busy="true"`: spinner przed tekstem, tekst zmienia się na czynność, np. „Rezerwuję…”).
 
 ```html
-<button class="dr-btn dr-btn--primary dr-btn--lg" type="submit">Zarezerwuj za 320 zł</button>
+<button class="dr-btn dr-btn--primary dr-btn--lg" type="submit">Rezerwuję i płacę zaliczkę</button>
 <button class="dr-btn dr-btn--primary dr-btn--lg" type="submit" aria-busy="true">Rezerwuję…</button>
 <button class="dr-btn dr-btn--secondary" type="button">Nie teraz</button>
 <button class="dr-btn dr-btn--tertiary" type="button">Zmień decyzję</button>

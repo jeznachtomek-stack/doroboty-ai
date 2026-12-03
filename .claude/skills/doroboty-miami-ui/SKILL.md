@@ -97,7 +97,7 @@ Pochylenie, gradient zachodu i poświata **tylko** w: tytule strony, dużej licz
 
 ## Teksty
 
-Po polsku, w drugiej osobie, krótko. Etykiety przycisków to czynności („Zarezerwuj za 320 zł”, nie „OK”). Komunikat błędu mówi, co się stało i co zrobić, bez „Ups!”. Uczciwość jak na landingu: dane przykładowe oznaczaj mono „Przykład”, symulacje „Prototyp · płatność symulowana”. Czego brief nie ustala (np. od czego liczymy 2 dni), wpisz jako „[do ustalenia]”, nie wymyślaj.
+Po polsku, w drugiej osobie, krótko. Etykiety przycisków to czynności („Rezerwuję i płacę zaliczkę”, nie „OK”). Komunikat błędu mówi, co się stało i co zrobić, bez „Ups!”. Uczciwość jak na landingu: dane przykładowe oznaczaj mono „Przykład”, symulacje „Prototyp · płatność symulowana”. Czego brief nie ustala, wpisz jako „[do ustalenia]”, nie wymyślaj.
 
 ## Dostępność
 

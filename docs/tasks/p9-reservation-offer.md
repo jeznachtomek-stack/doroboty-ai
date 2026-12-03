@@ -1,6 +1,6 @@
 # P9: reservation offer for the next recruitment (recruiter path)
 
-Status: planning (no code yet). Branch `p9-oferta-rezerwacji` from `design-system`.
+Status: decisions recorded; visual directions in review (no product code yet). Branch `p9-oferta-rezerwacji` from `design-system`.
 
 ## Intent
 
@@ -29,6 +29,12 @@ Scope: recruiter path only. The caretaker panel (manual shortlist, Wizard of Oz)
 - Day 21: every seed job is older than 21 days on 2026-12-03, so a real clock would show the offer immediately; the prototype has to simulate it.
 - State is local (`doroboty.prototype.v1`, schema version 1, Zod). A reservation decision needs an additive, optional field to keep old saves and imports valid.
 
-## Open questions
+## Decisions (Tomasz, 2026-12-03)
 
-Kept in the conversation with Tomasz; answers will be recorded here before the build.
+1. **Placement:** dedicated screen `/app/oferty/:id/kolejna-rekrutacja` (B). Entry A: after „Kolejny etap” on the process sheet a notice with a link to the screen. Entry in „Moje oferty” stays until a decision. The overview card (C) is not built.
+2. **Trigger:** the real one, the first application of a job moved to `continued` („Kolejny etap”). Under `?debug`: „Przygotuj scenariusz” (Marek Nowak at „Pierwsza rozmowa odbyta”) and „Symuluj 21. dzień”. The participant only clicks „Kolejny etap”.
+3. **Frequency:** once per company (unit as in T3 and the Q2.2 repeat-purchase definition). After a decision the offer disappears for the other BrightLabs job too; „Zmień decyzję” stays.
+4. **Copy:** verbatim from T3 (`bet-pack.md`, line 111): „Zarezerwuj kolejną rekrutację w DoRoboty. Krótką listę 3–5 osób wartych rozmowy dostaniesz w 2 dni od 30. zgłoszenia. Zaliczka 320 zł netto, bezzwrotna, zaliczana na poczet publikacji w ciągu 90 dni.” Buttons „Rezerwuję i płacę zaliczkę” and „Nie teraz”; after „Nie teraz” one question with „Nie mam kolejnej roli”, „Szukam innym kanałem”, „Kandydaci byli słabi”, „Inny powód”. No „[do ustalenia]” left on this screen; the skill recipe is updated.
+5. **Status after the decision** in „Moje oferty” and on the overview, as a state (outline + icon + word), never a category colour.
+6. **Detection:** all three (visible terms + confirmation checkbox, two moderator questions, local event log). The log is exportable to a JSON file and visible only under `?debug`.
+7. **Decline:** after a decline the offer does not come back for the company; „Zmień decyzję” returns to the offer.
