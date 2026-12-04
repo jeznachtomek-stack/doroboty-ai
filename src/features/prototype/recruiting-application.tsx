@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ApplicationRecord } from "./application-record";
 import { nextStages, stageLabels, type Application } from "./model";
+import { ReservationEntryNotice } from "./reservation";
 import { usePrototype } from "./store";
 
 export function RecruitingApplication({ application }: { application: Application }) {
@@ -32,6 +33,9 @@ export function RecruitingApplication({ application }: { application: Applicatio
         footer={
           availableStages.length > 0 ? (
             <>
+              {application.stage === "continued" ? (
+                <ReservationEntryNotice companyId={application.companyId} />
+              ) : null}
               <p className="record-caption">Notatka zapisze się w historii po zmianie etapu.</p>
               <div className="record-actions">
                 {availableStages.map((stage) => (

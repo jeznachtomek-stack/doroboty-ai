@@ -12,7 +12,8 @@ import {
   seniorityLabels,
   contractLabels,
 } from "@/features/jobs/presentation";
-import { currentPerson, jobSchema } from "./model";
+import { companyReservation, currentPerson, jobSchema } from "./model";
+import { ReservationStatus, reservationPath } from "./reservation";
 import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
@@ -21,6 +22,7 @@ export function EmployerJobs() {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const jobs = state.jobs.filter((x) => x.companyId === person.companyId);
+  const reservation = companyReservation(state, person.companyId);
   return (
     <>
       <PageTitle
@@ -56,6 +58,16 @@ export function EmployerJobs() {
                   Zobacz ofertę
                 </Link>
               </div>
+              {reservation?.jobId === job.id ? (
+                <div className="p9-row-entry">
+                  <ReservationStatus reservation={reservation} />
+                  <Link className="p9-link" to={reservationPath(job.id)}>
+                    {reservation.status === "offered"
+                      ? "Zobacz ofertę kolejnej rekrutacji"
+                      : "Szczegóły i zmiana decyzji"}
+                  </Link>
+                </div>
+              ) : null}
             </article>
           ))
         ) : (

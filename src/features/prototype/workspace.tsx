@@ -10,7 +10,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
 import { usePrototype } from "./store";
-import { currentPerson, publishedJobs, stageLabels, MIN_APPLICATION_ANSWER_LENGTH } from "./model";
+import {
+  companyReservation,
+  currentPerson,
+  publishedJobs,
+  stageLabels,
+  MIN_APPLICATION_ANSWER_LENGTH,
+} from "./model";
+import { ReservationStatus, reservationPath } from "./reservation";
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
@@ -98,12 +105,21 @@ export function WorkspaceHome() {
   const person = currentPerson(state)!;
   if (person.role === "operator") return <Navigate to="/app/case" replace />;
   const candidate = person.role === "candidate";
+  const reservation = companyReservation(state, person.companyId);
   const applications = state.applications.filter((a) =>
     candidate ? a.candidateId === person.id : a.companyId === person.companyId,
   );
   return (
     <>
       <PageTitle>Witaj, {person.name.split(" ")[0]}</PageTitle>
+      {!candidate && reservation && reservation.status !== "offered" ? (
+        <div className="p9-row-entry mb-6">
+          <ReservationStatus reservation={reservation} />
+          <Link className="p9-link" to={reservationPath(reservation.jobId)}>
+            Szczegóły i zmiana decyzji
+          </Link>
+        </div>
+      ) : null}
       <div className="grid gap-5 sm:grid-cols-3">
         {[
           ["Aplikacje", applications.length],

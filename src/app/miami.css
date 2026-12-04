@@ -1,0 +1,785 @@
+/* DoRoboty „Noc w Miami ’86”: expressive layer.
+   Rules: skill .claude/skills/doroboty-miami-ui. Glow, skew and the sunset gradient only on
+   page titles, big numbers, the primary action and the brand. Everything else stays flat. */
+
+body {
+  background: var(--dr-night);
+  color: var(--dr-ink);
+}
+
+/* Page title: one per view. */
+main h1 {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 82%;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  background: var(--dr-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: var(--dr-shadow-title);
+  /* Skew from the bottom-left corner: the left edge stays aligned with the text,
+     the top leans right, so the width leaves room for the lean. */
+  transform: skewX(-7deg);
+  transform-origin: 0 100%;
+  max-width: calc(100% - 0.6em);
+  text-wrap: balance;
+  padding: 0.16em 0.1em 0.1em 0;
+  margin-block: -0.16em -0.1em;
+}
+
+/* Section and card headings: flat Archivo. */
+main h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 78%;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--dr-ink);
+}
+main h3,
+.pp-job-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.005em;
+  color: var(--dr-ink);
+}
+
+/* Brand word: gradient and skew like the landing nav, in the public header and the workspace. */
+.dr-brand-word {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 68%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  background: var(--dr-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 0 var(--dr-deep));
+  transform: skewX(-7deg);
+  padding-inline-end: 0.08em;
+}
+.sidebar .brand,
+.mobile-header .brand {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+header:has([aria-label="Główna nawigacja"]) {
+  background: rgba(18, 10, 42, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--dr-pink);
+  box-shadow: 0 2px 18px rgba(255, 62, 165, 0.35);
+}
+footer {
+  background: var(--dr-deep);
+  border-top: 2px solid var(--dr-pink);
+  color: var(--dr-ink-2);
+}
+
+/* Primary action: pink pill, neon rim, skew and glow (landing CTA). */
+.dr-primary,
+.pp-primary {
+  border: 2px solid var(--dr-ink-neon);
+  border-radius: 999px;
+  background: var(--dr-pink);
+  color: var(--dr-night);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  box-shadow: var(--dr-glow-primary);
+  transform: skewX(-6deg);
+}
+.pp-offer-actions > .dr-primary {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.dr-primary:hover,
+.pp-primary:hover {
+  background: var(--dr-pink);
+  box-shadow: var(--dr-glow-primary-hover);
+  transform: skewX(-6deg) translateY(-2px);
+}
+
+/* Focus: cyan ring everywhere. */
+:focus-visible {
+  outline-color: var(--dr-cyan) !important;
+}
+
+/* Checked controls use structure cyan. */
+[data-slot="checkbox"][data-checked] {
+  background: var(--dr-cyan);
+  color: var(--dr-night);
+}
+
+/* Match Score: outlined band, text stays ink (state colours never fill). */
+.match-score {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px var(--band, var(--dr-line));
+  color: var(--dr-ink);
+  border-radius: var(--gui-radius-xs);
+}
+.match-score[data-score-band="red"] {
+  --band: var(--gui-match-red);
+}
+.match-score[data-score-band="orange"] {
+  --band: var(--gui-match-orange);
+}
+.match-score[data-score-band="yellow"] {
+  --band: var(--gui-match-yellow);
+}
+.match-score[data-score-band="green"] {
+  --band: var(--gui-match-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-primary:hover,
+  .pp-primary:hover {
+    transform: skewX(-6deg);
+  }
+}
+
+/* Category markers: filled colour, night text, never used as a state. */
+[data-cat="build"] {
+  --c: var(--dr-build);
+}
+[data-cat="apply"] {
+  --c: var(--dr-apply);
+}
+[data-cat="lead"] {
+  --c: var(--dr-lead);
+}
+.pp-job-category[data-cat] {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--c);
+  color: var(--dr-night);
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pp-category-tab[data-cat] {
+  box-shadow: inset 6px 0 0 var(--c);
+}
+.pp-category-tab.pp-selected[data-cat] {
+  background: var(--c);
+  color: var(--dr-night);
+}
+.pp-category-tab.pp-selected small {
+  color: color-mix(in srgb, var(--dr-night) 75%, transparent);
+}
+
+/* No highlighter bar under the gradient title. */
+.pp-intro-copy h1 span::before {
+  display: none;
+}
+.pp-offer-category[data-cat] {
+  border: 0;
+  border-radius: 4px;
+  background: var(--c);
+  color: var(--dr-night);
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The one object you act on per view (offer action card): cyan contour, still flat. */
+.pp-offer-action-card {
+  border-color: var(--dr-cyan);
+}
+
+/* Small labels read as metadata: mono caps, like the landing card fields. */
+.pp-offer-eyebrow,
+.pp-offer-date {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+
+/* Landing gutter (24px) on tablets so the signed-in navigation fits at 768px. */
+@media (max-width: 1024px) {
+  header:has([aria-label="Główna nawigacja"]) > div {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 1024px) {
+  nav[aria-label="Główna nawigacja"],
+  nav[aria-label="Główna nawigacja"] > div {
+    gap: 12px;
+  }
+}
+/* Long titles wrap to many lines on phones: a smaller lean keeps them inside the viewport. */
+@media (max-width: 560px) {
+  main h1 {
+    transform: skewX(-4deg);
+    max-width: calc(100% - 1em);
+  }
+}
+
+/* Salary is a fact, not an action: never pink.
+   Lists: calm outline + ink text. Offer card: flat big number (.dr-num--flat). */
+.pp-salary-tag {
+  background: transparent;
+  color: var(--dr-ink);
+  box-shadow: inset 0 0 0 2px var(--dr-line-mid);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pp-offer-action-card .pp-offer-pay .pp-salary-tag {
+  box-shadow: none;
+  padding: 0.08em 0 0;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: clamp(32px, 2.8vw, 40px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+/* No illustrations: the list intro closes as an editorial row (title left, lead right). */
+@media (min-width: 1101px) {
+  .pp-intro-grid {
+    grid-template-columns: max-content minmax(0, 30em);
+    justify-content: space-between;
+    align-items: end;
+    padding-block: 32px 24px;
+  }
+  .pp-intro-copy {
+    display: contents;
+  }
+  .pp-intro-copy h1 {
+    max-width: none;
+  }
+  .pp-intro-copy > p {
+    margin: 0 0 0.4em;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+/* Offer terms: labels as mono metadata, like the dt fields on the landing card. */
+.pp-offer-terms dt {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+
+/* ---------- Miami state components (skill doroboty-miami-ui, components.md) ---------- */
+.dr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 6px;
+  border: 2px solid var(--s, var(--dr-line));
+  border-radius: 4px;
+  color: var(--s, var(--dr-ink-2));
+  font-family: var(--font-code);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.dr-status svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.dr-status--success {
+  --s: var(--dr-success);
+}
+.dr-status--info {
+  --s: var(--dr-cyan);
+}
+.dr-status--error {
+  --s: var(--dr-error);
+}
+.dr-alert {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 2px solid var(--s);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--s) 12%, var(--dr-night-2));
+  color: var(--dr-ink);
+}
+.dr-alert > svg {
+  width: 24px;
+  height: 24px;
+  color: var(--s);
+  grid-row: span 3;
+}
+.dr-alert-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--s);
+}
+.dr-alert-body {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dr-alert-body > * + * {
+  margin-top: 8px;
+}
+.dr-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.dr-alert--success {
+  --s: var(--dr-success);
+}
+.dr-alert--info {
+  --s: var(--dr-cyan);
+}
+.dr-alert--error {
+  --s: var(--dr-error);
+}
+.dr-fields {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.dr-fields > div {
+  display: grid;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--dr-line-soft);
+}
+.dr-fields dt {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+.dr-fields dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.dr-choice-group {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.dr-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--dr-line-mid);
+  border-radius: 6px;
+  background: var(--dr-night-2);
+  color: var(--dr-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--dr-ease),
+    background-color 150ms var(--dr-ease);
+}
+.dr-choice:hover {
+  border-color: var(--dr-ink);
+}
+.dr-choice[aria-pressed="true"],
+.dr-choice:has([data-checked]) {
+  border-color: var(--dr-cyan);
+  background: color-mix(in srgb, var(--dr-cyan) 8%, var(--dr-night-2));
+}
+.dr-choice:disabled,
+fieldset:disabled .dr-choice {
+  cursor: progress;
+}
+
+/* ---------- P9: reservation offer, direction B „Za co płacisz” ---------- */
+.p9 {
+  max-width: 1040px;
+}
+.p9-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+.p9-mono {
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+.p9 > h1 {
+  font-size: clamp(30px, 3vw, 40px);
+}
+.p9-lead {
+  margin-top: 20px;
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.p9-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 32px;
+}
+.p9-grid h2 {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.p9-steps {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.p9-steps li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--dr-line-mid);
+  border-radius: 6px;
+  background: var(--dr-night-2);
+}
+.p9-steps h3 {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.p9-steps p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dr-ink-2);
+}
+.p9-step-n {
+  padding-top: 3px;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--dr-cyan);
+}
+.p9-card {
+  border: 2px solid var(--dr-cyan);
+  border-radius: 6px;
+  background: var(--dr-night-2);
+  overflow: hidden;
+}
+.p9-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 2px solid var(--dr-cyan);
+  background: var(--dr-night-3);
+  font-family: var(--font-code);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.p9-card-head > :first-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.p9-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+.p9-price {
+  display: grid;
+  gap: 6px;
+}
+.p9-num {
+  display: inline-block;
+  justify-self: start;
+  padding-top: 0.08em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  background: var(--dr-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 0 var(--dr-deep)) drop-shadow(3px 3px 0 var(--dr-pink));
+}
+.p9-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.p9-actions .dr-primary {
+  width: 100%;
+}
+.p9-step-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  font-size: 17px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  outline-offset: 4px;
+}
+.p9-radio {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 2px solid var(--dr-ink);
+  border-radius: 50%;
+}
+.dr-choice[aria-pressed="true"] .p9-radio {
+  border-color: var(--dr-cyan);
+  background: var(--dr-cyan);
+  box-shadow: inset 0 0 0 3px var(--dr-night-2);
+}
+.p9-spinner {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border: 2px solid var(--dr-cyan);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: p9-spin 0.7s linear infinite;
+}
+@keyframes p9-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.p9-other {
+  display: grid;
+  gap: 8px;
+}
+.p9-label {
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.p9-label span {
+  color: var(--dr-ink-2);
+}
+.p9-quote {
+  font-family: var(--font-code);
+  font-size: 13px;
+}
+.p9-link {
+  color: var(--dr-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--dr-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.p9-link:hover {
+  color: var(--dr-pink);
+}
+.p9-foot {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--dr-ink-2);
+}
+.p9-empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 32px 24px;
+  border: 2px dashed var(--dr-line-mid);
+  border-radius: 6px;
+}
+.p9-row-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 16px;
+}
+[data-slot="button"][aria-busy="true"] {
+  cursor: progress;
+}
+[data-slot="button"][aria-busy="true"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: p9-spin 0.7s linear infinite;
+}
+.p9-debug {
+  display: grid;
+  gap: 10px;
+  margin-top: 48px;
+  padding: 16px;
+  border: 2px dashed var(--dr-line-mid);
+  border-radius: 6px;
+  font-family: var(--font-code);
+  font-size: 12px;
+}
+.p9-debug-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.p9-debug-btn {
+  min-width: 32px;
+  padding: 4px 10px;
+  border: 2px solid var(--dr-line-mid);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dr-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.p9-debug-btn:hover {
+  border-color: var(--dr-cyan);
+}
+.p9-debug-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.p9-debug-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.p9-debug-note {
+  color: var(--dr-ink-2);
+}
+.p9-debug-note a {
+  color: var(--dr-ink);
+  text-decoration: underline;
+}
+.p9-log {
+  display: grid;
+  gap: 2px;
+  max-height: 180px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dr-ink-2);
+}
+@media (max-width: 960px) {
+  .p9-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .p9-card {
+    order: 0;
+  }
+}
+@media (max-width: 560px) {
+  .p9-card-head {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .p9-card-body {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p9-spinner,
+  [data-slot="button"][aria-busy="true"]::before {
+    animation: none;
+  }
+}
+
+/* Recovery screen after an unexpected error (AppErrorBoundary). Decision width, flat card. */
+.app-crash {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 40px 24px 64px;
+}
+.app-crash-context {
+  margin: 0 0 12px;
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+.app-crash > h1 {
+  font-size: clamp(30px, 3vw, 40px);
+}
+.app-crash-lead {
+  max-width: 68ch;
+  margin: 20px 0 32px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.app-crash-actions {
+  align-items: center;
+  margin-top: 16px;
+}
+.app-crash-status {
+  min-height: 24px;
+  margin: 12px 0 20px;
+  font-size: 14px;
+  color: var(--dr-ink-2);
+}
+.app-crash-link {
+  color: var(--dr-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--dr-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.app-crash-link:hover {
+  color: var(--dr-pink);
+}
+@media (max-width: 560px) {
+  .app-crash {
+    padding: 32px 16px 48px;
+  }
+  .app-crash-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

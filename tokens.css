@@ -1,18 +1,44 @@
-/* Poster People host adaptation. Reference kit remains immutable. */
+/* DoRoboty „Noc w Miami ’86” host theme (skill doroboty-miami-ui, .claude/skills).
+   Poster People reference kit in docs/design-system stays immutable as an archive. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --theme-name: "Poster People";
+  /* Miami tokens (doroboty-miami-ui/assets/tokens.css) */
+  --dr-night: #120a2a;
+  --dr-night-2: #1d1240;
+  --dr-night-3: #2a1858;
+  --dr-deep: #07040f;
+  --dr-ink: #fff0f7;
+  --dr-ink-2: #c9b8e8;
+  --dr-ink-neon: #ffe3f2;
+  --dr-pink: #ff3ea5;
+  --dr-cyan: #2de2ff;
+  --dr-build: #ffe14d;
+  --dr-apply: #3dffa2;
+  --dr-lead: #b07cff;
+  --dr-success: #8ccb4d;
+  --dr-warning: #ff9f43;
+  --dr-error: #ff6b5b;
+  --dr-line: rgba(255, 240, 247, 0.55);
+  --dr-line-mid: rgba(255, 240, 247, 0.35);
+  --dr-line-soft: rgba(255, 240, 247, 0.14);
+  --dr-sunset: linear-gradient(180deg, #ffe14d 0%, #ffb020 34%, #ff3ea5 68%, #b07cff 100%);
+  --dr-glow-primary: 0 0 0 3px rgba(255, 62, 165, 0.3), 0 0 26px rgba(255, 62, 165, 0.6);
+  --dr-glow-primary-hover: 0 0 0 4px rgba(255, 62, 165, 0.4), 0 0 40px rgba(255, 62, 165, 0.85);
+  --dr-shadow-title: drop-shadow(2px 2px 0 #07040f) drop-shadow(4px 4px 0 #ff3ea5);
+  --dr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --theme-name: "Noc w Miami 86";
   --theme-icon-family: "Lucide";
   --theme-icon-style: "outlined";
   --icon-light-display: none;
   --icon-regular-display: inline;
   --icon-bold-display: none;
 
-  --gui-font-brand: "Geist Serif", Georgia, serif;
-  --gui-font-ui: Arial, Helvetica, system-ui, sans-serif;
-  --gui-font-editorial: "Geist Serif", Georgia, serif;
-  --gui-font-data: Arial, Helvetica, system-ui, sans-serif;
+  --gui-font-brand: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --gui-font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gui-font-editorial: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --gui-font-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font-ui: var(--gui-font-ui);
   --font-brand: var(--gui-font-brand);
   --font-editorial: var(--gui-font-editorial);
@@ -20,12 +46,12 @@
   --weight-ui-regular: 400;
   --weight-ui-medium: 500;
   --weight-ui-heavy: 600;
-  --weight-brand-regular: 400;
-  --weight-brand-medium: 400;
-  --weight-brand-heavy: 400;
-  --weight-editorial-regular: 400;
-  --weight-editorial-medium: 500;
-  --weight-editorial-heavy: 600;
+  --weight-brand-regular: 800;
+  --weight-brand-medium: 800;
+  --weight-brand-heavy: 900;
+  --weight-editorial-regular: 800;
+  --weight-editorial-medium: 800;
+  --weight-editorial-heavy: 900;
   --weight-data-regular: 400;
   --weight-data-medium: 500;
   --weight-data-heavy: 600;
@@ -35,13 +61,13 @@
   --font-code: var(--gui-font-data);
 
   --gui-space-zero: 0;
-  --gui-space-xxs: 5px;
-  --gui-space-xs: 10px;
-  --gui-space-s: 14px;
-  --gui-space-m: 19px;
-  --gui-space-l: 29px;
-  --gui-space-xl: 39px;
-  --gui-space-xxl: 58px;
+  --gui-space-xxs: 4px;
+  --gui-space-xs: 8px;
+  --gui-space-s: 12px;
+  --gui-space-m: 20px;
+  --gui-space-l: 32px;
+  --gui-space-xl: 40px;
+  --gui-space-xxl: 64px;
   --space-xs: var(--gui-space-xxs);
   --space-sm: var(--gui-space-xs);
   --space-md: var(--gui-space-m);
@@ -53,15 +79,15 @@
   --gui-leading-xxs: 15px;
   --gui-text-xs: 13px;
   --gui-leading-xs: 17px;
-  --gui-text-s: 15px;
-  --gui-leading-s: 21px;
-  --gui-text-m: 17px;
-  --gui-leading-m: 26px;
-  --gui-text-l: 26px;
-  --gui-leading-l: 34px;
-  --gui-text-xl: 39px;
-  --gui-leading-xl: 43px;
-  --gui-text-xxl: 52px;
+  --gui-text-s: 16px;
+  --gui-leading-s: 24px;
+  --gui-text-m: 18px;
+  --gui-leading-m: 27px;
+  --gui-text-l: 24px;
+  --gui-leading-l: 28px;
+  --gui-text-xl: 40px;
+  --gui-leading-xl: 42px;
+  --gui-text-xxl: 56px;
   --gui-leading-xxl: 56px;
   --gui-tracking-xs: -0.02em;
   --gui-tracking-s: -0.01em;
@@ -70,172 +96,100 @@
   --gui-tracking-xl: 0.02em;
 
   --gui-radius-zero: 0;
-  --gui-radius-xs: 5px;
-  --gui-radius-s: 18px;
-  --gui-radius-m: 24px;
-  --gui-radius-l: 24px;
-  --gui-radius-xl: 24px;
+  --gui-radius-xs: 4px;
+  --gui-radius-s: 6px;
+  --gui-radius-m: 6px;
+  --gui-radius-l: 6px;
+  --gui-radius-xl: 6px;
   --gui-radius-full: 9999px;
   --radius: var(--gui-radius-s);
 
-  --gui-neutral-1: #ffffff;
-  --gui-neutral-1-transparent: #ffffff33;
-  --gui-neutral-2: #ffffff;
-  --gui-neutral-2-transparent: #fbfbfb33;
-  --gui-neutral-3: #f4f4f0;
-  --gui-neutral-3-transparent: #f4f4f433;
-  --gui-neutral-4: #d8d5d1;
-  --gui-neutral-4-transparent: #e7e7e733;
-  --gui-neutral-5: #cdcdcd;
-  --gui-neutral-5-transparent: #cdcdcd33;
-  --gui-neutral-6: #a1a1a1;
-  --gui-neutral-6-transparent: #a1a1a133;
-  --gui-neutral-7: #7d7d7d;
-  --gui-neutral-7-transparent: #7d7d7d33;
-  --gui-neutral-8: #5e5a5c;
-  --gui-neutral-8-transparent: #55555533;
-  --gui-neutral-9: #333333;
-  --gui-neutral-9-transparent: #33333333;
-  --gui-neutral-10: #181818;
-  --gui-color-1: #ff90e8;
-  --gui-color-2: #181818;
-  --gui-color-2-transparent: #085e5533;
-  --gui-color-3: #ffe45b;
-  --gui-color-3-transparent: #ffed9b33;
-  --gui-color-4: #ffb5aa;
-  --gui-color-4-transparent: #ffb5aa33;
-  /* Noninteractive Match Score facts: red → orange → yellow → vivid green. */
-  --gui-match-red: #ff6b79;
-  --gui-match-orange: #ffb15c;
-  --gui-match-yellow: #ffe45b;
-  --gui-match-green: #00c853;
-  --gui-success: #00906c;
-  --gui-warning: #ffea00;
-  --gui-warning-transparent: #ffea0033;
-  --gui-error: #fc032d;
-  --gui-neutral-10-transparent: #00000033;
-  --gui-backdrop: #18181899;
-  --gui-color-1-transparent: #ffe0f7;
-  --gui-success-transparent: #00906c33;
-  --gui-error-transparent: #fc032d33;
+  --gui-neutral-1: #1d1240;
+  --gui-neutral-1-transparent: #1d124033;
+  --gui-neutral-2: #1d1240;
+  --gui-neutral-2-transparent: #1d124033;
+  --gui-neutral-3: #2a1858;
+  --gui-neutral-3-transparent: #2a185833;
+  --gui-neutral-4: color-mix(in srgb, #fff0f7 30%, #1d1240);
+  --gui-neutral-4-transparent: #fff0f724;
+  --gui-neutral-5: color-mix(in srgb, #fff0f7 42%, #1d1240);
+  --gui-neutral-5-transparent: #fff0f733;
+  --gui-neutral-6: color-mix(in srgb, #fff0f7 55%, #1d1240);
+  --gui-neutral-6-transparent: #fff0f740;
+  --gui-neutral-7: color-mix(in srgb, #fff0f7 70%, #1d1240);
+  --gui-neutral-7-transparent: #fff0f74d;
+  --gui-neutral-8: #c9b8e8;
+  --gui-neutral-8-transparent: #c9b8e833;
+  --gui-neutral-9: color-mix(in srgb, #fff0f7 88%, #1d1240);
+  --gui-neutral-9-transparent: #fff0f733;
+  --gui-neutral-10: #fff0f7;
+  --gui-color-1: #ff3ea5;
+  --gui-color-2: #fff0f7;
+  --gui-color-2-transparent: #2de2ff33;
+  --gui-color-3: #2de2ff;
+  --gui-color-3-transparent: #2de2ff33;
+  --gui-color-4: #ff9f43;
+  --gui-color-4-transparent: #ff9f4333;
+  /* Match Score bands: error → warning → mix → success (outlined, never filled). */
+  --gui-match-red: #ff6b5b;
+  --gui-match-orange: #ff9f43;
+  --gui-match-yellow: color-mix(in srgb, #ff9f43 50%, #8ccb4d);
+  --gui-match-green: #8ccb4d;
+  --gui-success: #8ccb4d;
+  --gui-warning: #ff9f43;
+  --gui-warning-transparent: color-mix(in srgb, #ff9f43 14%, #1d1240);
+  --gui-error: #ff6b5b;
+  --gui-neutral-10-transparent: #07040f66;
+  --gui-backdrop: #07040fcc;
+  --gui-color-1-transparent: color-mix(in srgb, #ff3ea5 18%, #1d1240);
+  --gui-success-transparent: color-mix(in srgb, #8ccb4d 14%, #1d1240);
+  --gui-error-transparent: color-mix(in srgb, #ff6b5b 14%, #1d1240);
 
-  --gui-canvas: #f4f4f0;
+  --gui-canvas: #120a2a;
   --gui-surface: var(--gui-neutral-2);
   --gui-surface-muted: var(--gui-neutral-3);
   --gui-text: var(--gui-neutral-10);
-  --gui-text-muted: #5e5a5c;
+  --gui-text-muted: #c9b8e8;
   --gui-text-muted-accessible: var(--gui-neutral-8);
-  --gui-edge: #181818;
+  --gui-edge: rgba(255, 240, 247, 0.35);
   --gui-accent: var(--gui-color-1);
-  --gui-accent-text: #181818;
+  --gui-accent-text: #120a2a;
   /* Dark labels on pink actions. */
-  --gui-accent-text-accessible: var(--gui-neutral-10);
+  --gui-accent-text-accessible: #120a2a;
   --gui-danger: var(--gui-error);
-  --gui-focus: #181818;
+  --gui-focus: #2de2ff;
   --gui-link: var(--gui-color-2);
-  --gui-control: #ffffff;
-  --gui-control-hover: var(--gui-neutral-4);
-  --gui-control-disabled: var(--gui-neutral-3);
-  --gui-control-readonly: var(--gui-neutral-2);
+  --gui-control: #120a2a;
+  --gui-control-hover: color-mix(in srgb, #fff0f7 22%, #1d1240);
+  --gui-control-disabled: #2a1858;
+  --gui-control-readonly: #1d1240;
 
   --gui-shadow-none: none;
   --gui-shadow-s: 0 2px 4px 0 #00000000;
-  --gui-shadow-m: inset 0 0 0 1px #181818;
+  --gui-shadow-m: inset 0 0 0 2px var(--gui-edge);
   --gui-shadow-l: 0 16px 48px 0 #00000000;
-  /* Visible ink contours; no offset shadows. */
-  --gui-edge-shadow: inset 0 0 0 1px #181818;
-  --gui-divider-top-shadow: inset 0 1px var(--gui-edge);
-  --gui-divider-bottom-shadow: inset 0 -1px var(--gui-edge);
-  --gui-divider-inline-end-shadow: inset -1px 0 var(--gui-edge);
+  /* 2px contours; glow only on page title, big numbers and the primary action. */
+  --gui-edge-shadow: inset 0 0 0 2px var(--gui-edge);
+  --gui-divider-top-shadow: inset 0 1px rgba(255, 240, 247, 0.14);
+  --gui-divider-bottom-shadow: inset 0 -1px rgba(255, 240, 247, 0.14);
+  --gui-divider-inline-end-shadow: inset -1px 0 rgba(255, 240, 247, 0.14);
   --gui-accent-edge-shadow: none;
   --gui-accent-bar-shadow: inset 4px 0 var(--gui-color-1);
-  --gui-control-shadow: inset 0 0 0 1px #181818;
+  --gui-control-shadow: inset 0 0 0 2px rgba(255, 240, 247, 0.55);
   --gui-control-hover-shadow: none;
   --gui-control-focus-shadow: none;
   --gui-control-invalid-shadow: none;
   --gui-control-valid-shadow: none;
 
-  --gui-motion-small: 400ms
-    linear(
-      0,
-      0.2375,
-      0.5904,
-      0.8358,
-      0.9599,
-      1.0061,
-      1.0152,
-      1.0116,
-      1.0062,
-      1.0025,
-      1.0006,
-      0.9999,
-      1
-    );
-  --gui-motion-large: 600ms
-    linear(
-      0,
-      0.0846,
-      0.2691,
-      0.4778,
-      0.6674,
-      0.8179,
-      0.9249,
-      0.9926,
-      1.0293,
-      1.0442,
-      1.0452,
-      1.0388,
-      1.0296,
-      1.0202,
-      1.0121,
-      1.0061,
-      1.0019,
-      0.9995,
-      0.9983,
-      1
-    );
-  --gui-scale-enter: 0.96;
+  --gui-motion-small: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gui-motion-large: 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gui-scale-enter: 1;
   --gui-press-offset: 1px;
-  --motion-duration: 400ms;
-  --motion-easing: linear(
-    0,
-    0.2375,
-    0.5904,
-    0.8358,
-    0.9599,
-    1.0061,
-    1.0152,
-    1.0116,
-    1.0062,
-    1.0025,
-    1.0006,
-    0.9999,
-    1
-  );
-  --motion-large-duration: 600ms;
-  --motion-large-easing: linear(
-    0,
-    0.0846,
-    0.2691,
-    0.4778,
-    0.6674,
-    0.8179,
-    0.9249,
-    0.9926,
-    1.0293,
-    1.0442,
-    1.0452,
-    1.0388,
-    1.0296,
-    1.0202,
-    1.0121,
-    1.0061,
-    1.0019,
-    0.9995,
-    0.9983,
-    1
-  );
-  --motion-popup-scale: 0.96;
+  --motion-duration: 150ms;
+  --motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-large-duration: 450ms;
+  --motion-large-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-popup-scale: 1;
   --motion-press-distance: 1px;
   --ease-out: linear(0, 0.38, 0.68, 0.85, 0.94, 0.98, 1.01, 1.01, 1);
   --ease-in: linear(0, 0.03, 0.09, 0.21, 0.4, 0.64, 0.84, 1);
@@ -250,8 +204,8 @@
   --card-foreground: var(--gui-text);
   --popover: var(--gui-neutral-1);
   --popover-foreground: var(--gui-text);
-  --primary: #ff90e8;
-  --primary-foreground: #181818;
+  --primary: #ff3ea5;
+  --primary-foreground: #120a2a;
   --secondary: var(--gui-surface-muted);
   --secondary-foreground: var(--gui-text);
   --muted: var(--gui-surface-muted);
@@ -270,7 +224,7 @@
   --sidebar: var(--gui-surface);
   --sidebar-foreground: var(--gui-text);
   --sidebar-primary: var(--gui-neutral-10);
-  --sidebar-primary-foreground: var(--gui-neutral-1);
+  --sidebar-primary-foreground: #120a2a;
   --sidebar-accent: var(--gui-color-1);
   --sidebar-accent-foreground: var(--gui-accent-text);
   --sidebar-border: var(--gui-edge);

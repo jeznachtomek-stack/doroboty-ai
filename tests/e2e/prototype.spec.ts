@@ -272,7 +272,9 @@ test("map, hash deep links and unknown records work without external requests", 
   await page.goto("/#/oferty/missing");
   await expect(page.getByRole("heading", { name: "Nie znaleziono strony" })).toBeVisible();
 });
-test("mobile navigation, light-only appearance and keyboard person selection", async ({ page }) => {
+test("mobile navigation, Miami night appearance and keyboard person selection", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/#/auth/sign-in");
   const anna = page.getByRole("button", { name: "Wejdź jako Anna Kowalska", exact: true });
@@ -289,7 +291,7 @@ test("mobile navigation, light-only appearance and keyboard person selection", a
   await page.reload();
   await expect(page.getByRole("combobox", { name: "Motyw" })).toHaveCount(0);
   await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(244, 244, 240)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(18, 10, 42)");
   await page.screenshot({ path: "artifacts/settings-mobile-light.png", fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -441,7 +443,7 @@ for (const width of [1440, 375]) {
   });
 }
 
-test("legacy dark preference keeps scenario data and renders the light interface", async ({
+test("legacy dark preference keeps scenario data and renders the Miami night interface", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
@@ -458,7 +460,7 @@ test("legacy dark preference keeps scenario data and renders the light interface
     "Zachowaj mój profil",
   );
   await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(244, 244, 240)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(18, 10, 42)");
   await page.getByRole("button", { name: "Zapisz profil", exact: true }).click();
   expect(
     await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).theme, STORAGE_KEY),
@@ -576,7 +578,7 @@ test("desktop reset synchronizes search, category and facets with the URL", asyn
   );
 });
 
-test("canonical marketplace typography and search geometry match Poster People breakpoints", async ({
+test("canonical marketplace typography and search geometry match the Miami breakpoints", async ({
   page,
 }) => {
   for (const [width, title, card] of [
@@ -596,9 +598,9 @@ test("canonical marketplace typography and search geometry match Poster People b
     }
   }
   for (const [width, title, salary] of [
-    [1280, "64px", "24px"],
-    [850, "46px", "20px"],
-    [390, "47px", "25px"],
+    [1280, "64px", "35.84px"],
+    [850, "46px", "32px"],
+    [390, "47px", "32px"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty/ai-product-manager");
@@ -648,37 +650,38 @@ for (const width of [1280, 390])
     await expect(page.getByRole("textbox", { name: "Szukaj ofert", exact: true })).toHaveValue("");
   });
 
-test("homepage surfaces and marketplace action type roles match the shared reference", async ({
+test("homepage surfaces and marketplace action type roles match the Miami design system", async ({
   page,
 }) => {
   await page.goto("/#/");
   const cards = page.locator("main article.prototype-panel");
   await expect(cards).toHaveCount(3);
   for (const card of await cards.all()) {
-    await expect(card).toHaveCSS("border-radius", "24px");
-    await expect(card).toHaveCSS("box-shadow", /rgb\(24, 24, 24\).*1px inset/);
+    await expect(card).toHaveCSS("border-radius", "6px");
+    await expect(card).toHaveCSS("box-shadow", /rgba\(255, 240, 247, 0\.35\).*2px inset/);
   }
   for (const [width, searchSize, offerSize, payLine] of [
-    [1280, "14px", "14px", "34.8px"],
-    [1100, "14px", "13px", "31.9px"],
-    [850, "12px", "12px", "29px"],
-    [700, "12px", "14px", "36.25px"],
-    [600, "12px", "14px", "33.75px"],
-    [390, "12px", "14px", "33.75px"],
+    [1280, "14px", "14px", "32.256px"],
+    [1100, "14px", "13px", "28.8px"],
+    [850, "12px", "12px", "28.8px"],
+    [700, "12px", "14px", "28.8px"],
+    [600, "12px", "14px", "28.8px"],
+    [390, "12px", "14px", "28.8px"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty");
     const search = page.getByRole("button", { name: "Szukaj", exact: true });
     await expect(search).toHaveCSS("font-size", searchSize);
-    await expect(search).toHaveCSS("font-weight", "600");
-    await expect(search).toHaveCSS("letter-spacing", "normal");
+    // Miami primary action: Archivo 800 caps, neon rim and pink glow.
+    await expect(search).toHaveCSS("font-weight", "800");
+    await expect(search).toHaveCSS("letter-spacing", `${parseInt(searchSize) * 0.01}px`);
     await expect(search).toHaveCSS("line-height", `${parseInt(searchSize) * 1.5}px`);
-    await expect(search).toHaveCSS("border-top-width", "1px");
-    await expect(search).toHaveCSS("box-shadow", "none");
+    await expect(search).toHaveCSS("border-top-width", "2px");
+    await expect(search).toHaveCSS("box-shadow", /rgba\(255, 62, 165/);
     await page.goto("/#/oferty/ai-product-manager");
     const action = page.locator(".pp-offer-actions a").first();
     await expect(action).toHaveCSS("font-size", offerSize);
-    await expect(action).toHaveCSS("font-weight", "600");
+    await expect(action).toHaveCSS("font-weight", "800");
     await expect(action).toHaveCSS("line-height", `${parseInt(offerSize) * 1.5}px`);
     await expect(page.locator(".pp-offer-pay .pp-salary-tag")).toHaveCSS("line-height", payLine);
   }

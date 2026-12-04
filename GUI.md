@@ -1,21 +1,23 @@
-# GUI — DoRoboty.ai Poster People
+# GUI — DoRoboty.ai „Noc w Miami ’86”
 
-The required visual direction for new and changed screens is the accepted **Poster People** design system. The project instructions are [docs/design-system/README.md](docs/design-system/README.md). Read them before UI work; they define how the standalone reference is adapted to this React/TypeScript/Vite application. The previous theme reference tree and skill requirements have been removed.
+The required visual direction for new and changed screens is the **DoRoboty Miami design system**, taken from the DoRoboty.ai landing page. Its rules, tokens, component markup, screen recipes and verification checklist live in the project skill [`.claude/skills/doroboty-miami-ui`](.claude/skills/doroboty-miami-ui/SKILL.md). Poster People is archived (see below).
 
-## Read and preview
+## Read
 
-1. [Project integration guide](docs/design-system/README.md): authority, React/Base UI mapping, routes/state, assets and completion criteria.
-2. [Host implementation rules](docs/design-system/IMPLEMENTATION.md), [React component catalog](docs/design-system/HOST-COMPONENTS.md), [record/CV APIs](docs/design-system/RECORDS.md), [acceptance checklist](docs/design-system/VERIFICATION.md) and [status/open findings](docs/design-system/STATUS.md): reusable owners, actual contracts, URL/focus rules, breakpoint values and regression scenarios.
-3. [Agent entry point](docs/design-system/agent-kit/design.md): visual hierarchy, composition, exact standalone imports and extension boundaries.
-4. [Component API](docs/design-system/agent-kit/components/API.md) plus relevant [human reference](docs/design-system/agent-kit/reference/components.md): anatomy, variants, states and evidence.
-5. `npm run design-system:dev`: local catalog, full listing and offer on port 8952. `npm run design-system:check` checks the immutable kit. No global skill or extra installation is required.
+1. [SKILL.md](.claude/skills/doroboty-miami-ui/SKILL.md): colours, typography, layout, buttons, where expression is allowed, checklist.
+2. [components.md](.claude/skills/doroboty-miami-ui/references/components.md): buttons, category chip vs state badge, alerts, rows, fields, loading and empty states.
+3. [screens.md](.claude/skills/doroboty-miami-ui/references/screens.md): offer list, offer detail and the P9 reservation offer with its seven states.
+4. [assets/landing-ref](.claude/skills/doroboty-miami-ui/assets/landing-ref): landing screenshots for the visual comparison.
 
 ## Implement in this app
 
-- Preserve the requested scope, React/TypeScript/Vite, hash routes, Base UI's `render` composition, Zod/local data operations and current application workflows.
-- Use local Geist Serif Regular for headings, paper/white/ink/pink roles, source contours and radii, complete title wrapping and responsive listing/offer composition.
-- Adapt host tokens and existing primitives together. Do not paste the kit's global reset or vanilla controllers into React, substitute example data for product state, or create a parallel button/card library.
-- Keep docs/design-system/agent-kit unchanged as the reference; implement product UI in src/ and the host theme layer. Existing token names do not establish an alternative visual target.
-- Compare desktop/mobile evidence; test long content, missing salary/marks, keyboard focus, selection, dialogs and recovery. Run ./scripts/verify and report actual checks. The original kit report does not verify a new React screen.
+- Theme values: [tokens.css](tokens.css) (`--gui-*`, shadcn bridge, `--pp-*` and `--dr-*`). Expressive layer: [src/app/miami.css](src/app/miami.css).
+- Fonts: Archivo (headings, 62–125% width axis), Instrument Sans (text), JetBrains Mono (metadata), local in `src/app/fonts/miami`.
+- Glow, skew and the sunset gradient only on page titles (`main h1`), big numbers, the primary action (`dr-primary`, default `Button` variant) and the brand. Lists, forms, cards and tables stay flat; the focus ring is cyan.
+- Category colours mark categories only (`data-cat` → filled chip with dark text). States use icon + word + outline in success `#8ccb4d`, warning `#ff9f43`, error `#ff6b5b`.
+- Reuse the existing React components and Base UI `render` composition; keep hash routes, Zod, persona data and localStorage flows.
+- Verify: `check_style.py` from the skill with 0 errors, desktop/mobile screenshots compared with the landing references, keyboard focus, all recipe states, then `./scripts/verify`.
 
-The running application has a host adaptation; current code still requires comparison with the source on each UI task. Follow the implementation map rather than creating parallel controls. Keep Search outside mobile filters, preserve copied section URLs under HashRouter, manage focus after chip removal, reuse outlined surfaces and compare full action type roles plus one contour. Record actual evidence and partial findings; preserve old audit artifacts in separate task-specific directories.
+## Archived: Poster People
+
+`docs/design-system` keeps the immutable Poster People v1.0.0 kit (`npm run design-system:check`, `npm run design-system:dev`) and the host docs for component ownership, routes, state and focus. They no longer define the visual target.

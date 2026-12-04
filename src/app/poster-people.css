@@ -40,16 +40,16 @@ textarea:focus-visible {
   outline-offset: 4px;
 }
 .brand {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -1.2px;
 }
 .brand-mark {
-  border: 1px solid var(--foreground);
-  border-radius: 10px;
+  border: 2px solid var(--gui-edge);
+  border-radius: var(--gui-radius-xs);
 }
 header:has([aria-label="Główna nawigacja"]) {
-  background: #fff;
+  background: var(--gui-surface);
   backdrop-filter: none;
 }
 header:has([aria-label="Główna nawigacja"]) > div {
@@ -64,7 +64,7 @@ header a[aria-label="DoRoboty.ai — strona główna"] {
   line-height: 1;
 }
 footer {
-  background: #fff;
+  background: var(--gui-surface);
 }
 .home-intro > div {
   max-width: 1280px;
@@ -76,11 +76,6 @@ footer {
   line-height: 1.02;
   letter-spacing: -2.5px;
 }
-.people-art {
-  width: 100%;
-  max-width: 420px;
-  justify-self: center;
-}
 .prototype-section {
   max-width: 1280px;
   padding-block: 48px;
@@ -89,17 +84,17 @@ footer {
 .metric-card,
 .visitors-card,
 .success-panel {
-  border-radius: 24px;
-  background: #fff;
+  border-radius: var(--gui-radius-s);
+  background: var(--gui-surface);
 }
 .prototype-panel h2 {
   margin-bottom: 12px;
 }
 .prototype-form {
   padding: 28px;
-  background: #fff;
-  border: 1px solid var(--foreground);
-  border-radius: 24px;
+  background: var(--gui-surface);
+  border: 2px solid var(--gui-edge);
+  border-radius: var(--gui-radius-s);
   width: 100%;
   box-shadow: none;
 }
@@ -115,9 +110,9 @@ footer {
   font-weight: 600;
 }
 .prototype-notice {
-  background: #ffe0f7;
-  border: 1px solid var(--foreground);
-  border-radius: 18px;
+  background: var(--gui-color-1-transparent);
+  border: 2px solid var(--gui-edge);
+  border-radius: var(--gui-radius-s);
   line-height: 1.6;
 }
 .prototype-error,
@@ -126,19 +121,19 @@ footer {
 }
 .nav-active,
 .nav-active:hover {
-  background: #181818;
-  color: #fff;
+  background: var(--dr-cyan);
+  color: var(--dr-night);
 }
 .sidebar,
 .topbar {
-  background: #fff;
+  background: var(--gui-surface);
 }
 .workspace-label {
   padding-block: 24px;
 }
 .workspace-avatar {
-  background: #ffe0f7;
-  border-radius: 10px;
+  background: var(--gui-color-1-transparent);
+  border-radius: var(--gui-radius-xs);
   flex-shrink: 0;
 }
 .main-content {
@@ -149,13 +144,13 @@ footer {
 }
 .page-heading {
   padding-block: 8px 20px;
-  border-bottom: 1px solid #d8d5d1;
+  border-bottom: 2px solid var(--gui-edge);
 }
 .page-heading h1 {
   font-size: 52px;
 }
 .native-select {
-  border: 1px solid var(--foreground);
+  border: 2px solid var(--gui-edge);
 }
 [data-slot="select-trigger"] {
   box-shadow: var(--gui-edge-shadow);
@@ -165,12 +160,12 @@ footer {
   box-shadow: var(--gui-edge-shadow);
 }
 [data-slot="badge"] {
-  box-shadow: inset 0 0 0 1px #d8d5d1;
+  box-shadow: inset 0 0 0 1px var(--gui-edge);
   white-space: normal;
 }
 [data-slot="dialog-content"],
 [data-slot="alert-dialog-content"] {
-  border: 1px solid #181818;
+  border: 2px solid var(--gui-edge);
 }
 @media (max-width: 1100px) {
   .home-intro h1 {
@@ -210,9 +205,6 @@ footer {
   .home-intro h1 {
     font-size: 43px;
   }
-  .people-art {
-    max-width: 230px;
-  }
 }
 
 /* Host score facts share one readable treatment across lists and detail views. */
@@ -221,7 +213,7 @@ footer {
   align-items: center;
   max-width: 100%;
   padding: 3px 12px;
-  border-radius: 18px;
+  border-radius: var(--gui-radius-s);
   color: var(--gui-text);
   font-family: var(--font-body);
   font-size: 13px;

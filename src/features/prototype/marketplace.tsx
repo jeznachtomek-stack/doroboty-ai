@@ -7,7 +7,6 @@ import { BackLink } from "@/components/back-link";
 import { ResponsivePanel } from "@/components/responsive-panel";
 import { SalaryFact } from "@/features/jobs/salary-fact";
 import { functionLabels } from "@/features/jobs/presentation";
-import peopleArt from "../../../docs/design-system/agent-kit/assets/people.png";
 import { CompanyLogo } from "@/features/jobs/company-logo";
 import { JobCard } from "@/features/jobs/job-card";
 import { JobFiltersForm } from "@/features/jobs/job-filters";
@@ -166,11 +165,6 @@ export function JobsPage() {
                 Znajdź rolę, w której zrobisz coś dobrego.
               </p>
             </div>
-            <img
-              className="pp-people-art"
-              src={peopleArt}
-              alt="Dwie osoby pracujące razem z laptopem"
-            />
           </div>
           <form
             key={`${filters.query ?? ""}:${filters.location ?? ""}`}
@@ -223,6 +217,7 @@ export function JobsPage() {
               <button
                 key={key}
                 className={cn("pp-category-tab", (filters.category ?? "") === key && "pp-selected")}
+                data-cat={key || undefined}
                 aria-pressed={(filters.category ?? "") === key}
                 onClick={() => change("category", key)}
               >
@@ -372,7 +367,9 @@ export function JobPage() {
                 Opublikowano {new Intl.DateTimeFormat("pl-PL").format(new Date(job.publishedAt))}
               </p>
             </div>
-            <span className="pp-offer-category">{categoryLabels[job.category]}</span>
+            <span className="pp-offer-category" data-cat={job.category}>
+              {categoryLabels[job.category]}
+            </span>
           </div>
           <h1>{job.title}</h1>
           <div className="pp-offer-key-facts">
@@ -480,7 +477,6 @@ export function JobPage() {
                 Oferty tej firmy <ArrowRight />
               </Link>
             </div>
-            <img src={peopleArt} alt="" />
           </div>
         </section>
       </div>

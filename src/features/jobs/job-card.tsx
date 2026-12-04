@@ -17,7 +17,9 @@ export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }
             {job.company.name}
           </Link>
           <span className="pp-separator">/</span>
-          <span className="pp-job-category">{categoryLabels[job.category]}</span>
+          <span className="pp-job-category" data-cat={job.category}>
+            {categoryLabels[job.category]}
+          </span>
         </div>
         <h3 className="pp-job-title">
           <Link to={`/oferty/${job.slug}`}>{job.title}</Link>
