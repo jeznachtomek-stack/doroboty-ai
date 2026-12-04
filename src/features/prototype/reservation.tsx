@@ -432,6 +432,7 @@ export function ReservationOfferPage() {
             </label>
             <Textarea
               id="p9-other"
+              className="ph-no-capture"
               rows={3}
               maxLength={2000}
               value={otherText}
@@ -473,7 +474,7 @@ export function ReservationOfferPage() {
             focusRef.current = node;
           }}
         >
-          <p className="p9-quote">{declineSummary}</p>
+          <p className="p9-quote ph-no-capture">{declineSummary}</p>
         </Alert>
         <Button variant="link" className="self-start" onClick={reopen}>
           Zmień decyzję

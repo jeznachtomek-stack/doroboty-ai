@@ -7,6 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
 import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
 import { usePrototype } from "./store";
@@ -51,7 +52,7 @@ export function PersonPicker() {
       </p>
       <div className="grid gap-5 sm:grid-cols-2">
         {people.map((person) => (
-          <article key={person.id} className="prototype-panel">
+          <article key={person.id} className="prototype-panel ph-no-capture">
             <h2 className="text-xl">{person.name}</h2>
             <p className="my-4 text-muted-foreground">{person.headline}</p>
             <Button
@@ -456,7 +457,10 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
+                    className={cn(
+                      "text-xl font-semibold text-[var(--gui-link)]",
+                      employer && "ph-no-capture",
+                    )}
                     to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
                   >
                     {employer ? a.candidateName : a.jobTitle}
