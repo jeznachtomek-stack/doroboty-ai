@@ -729,3 +729,57 @@ fieldset:disabled .dr-choice {
     animation: none;
   }
 }
+
+/* Recovery screen after an unexpected error (AppErrorBoundary). Decision width, flat card. */
+.app-crash {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 40px 24px 64px;
+}
+.app-crash-context {
+  margin: 0 0 12px;
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-ink-2);
+}
+.app-crash > h1 {
+  font-size: clamp(30px, 3vw, 40px);
+}
+.app-crash-lead {
+  max-width: 68ch;
+  margin: 20px 0 32px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.app-crash-actions {
+  align-items: center;
+  margin-top: 16px;
+}
+.app-crash-status {
+  min-height: 24px;
+  margin: 12px 0 20px;
+  font-size: 14px;
+  color: var(--dr-ink-2);
+}
+.app-crash-link {
+  color: var(--dr-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--dr-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.app-crash-link:hover {
+  color: var(--dr-pink);
+}
+@media (max-width: 560px) {
+  .app-crash {
+    padding: 32px 16px 48px;
+  }
+  .app-crash-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

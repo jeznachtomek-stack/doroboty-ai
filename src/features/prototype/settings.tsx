@@ -1,9 +1,11 @@
 import { useState, type ChangeEvent } from "react";
+import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { usePrototype } from "./store";
 import { serializeState, MAX_IMPORT_BYTES } from "./storage";
 import { PageTitle } from "./shell";
+import { clearErrorLog, readErrorLog, type ErrorEvent } from "./error-log";
 
 export function downloadText(name: string, text: string, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -21,6 +23,8 @@ export function SettingsPage() {
   const [raw, setRaw] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [params] = useSearchParams();
+  const debug = params.has("debug");
   async function readFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -100,6 +104,7 @@ export function SettingsPage() {
           przygotowany scenariusz; nie oceniają kompetencji. Używaj przykładowych danych i CV.
         </p>
       </section>
+      {debug && <ErrorLogPanel />}
       <ConfirmDialog
         open={pending !== null}
         onOpenChange={(v) => {
@@ -112,6 +117,58 @@ export function SettingsPage() {
         onConfirm={confirm}
       />
     </>
+  );
+}
+/** Moderator view of the local error log, shown only with `?debug`. */
+function ErrorLogPanel() {
+  const [events, setEvents] = useState<ErrorEvent[]>(() => readErrorLog());
+  return (
+    <section className="prototype-panel prototype-form mt-6" aria-labelledby="error-log-title">
+      <h2 id="error-log-title">Dziennik błędów</h2>
+      <p>
+        Widoczny tylko z ?debug. Zapisuje typ błędu, krótki komunikat i adres widoku w tej
+        przeglądarce; nie zapisuje treści formularzy ani danych scenariusza.
+      </p>
+      {events.length === 0 ? (
+        <p role="status">Brak zapisanych błędów.</p>
+      ) : (
+        <ol className="space-y-2 text-sm">
+          {events
+            .slice()
+            .reverse()
+            .map((event, index) => (
+              <li key={`${event.at}-${index}`}>
+                <span className="font-mono">{event.at}</span> · {event.source} · {event.name}:{" "}
+                {event.message || "(bez komunikatu)"} · {event.route}
+              </li>
+            ))}
+        </ol>
+      )}
+      <div className="flex flex-wrap gap-3">
+        <Button
+          variant="outline"
+          disabled={events.length === 0}
+          onClick={() =>
+            downloadText(
+              `doroboty-bledy-${new Date().toISOString().slice(0, 10)}.json`,
+              JSON.stringify(events, null, 2) + "\n",
+            )
+          }
+        >
+          Eksportuj dziennik błędów
+        </Button>
+        <Button
+          variant="outline"
+          disabled={events.length === 0}
+          onClick={() => {
+            clearErrorLog();
+            setEvents([]);
+          }}
+        >
+          Wyczyść dziennik błędów
+        </Button>
+      </div>
+    </section>
   );
 }
 export function PrivacyPage() {
