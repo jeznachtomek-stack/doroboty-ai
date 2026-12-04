@@ -189,6 +189,22 @@ export function PrivacyPage() {
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>
+        <h2 className="pt-4">Statystyki użycia (PostHog)</h2>
+        <p>
+          Żeby sprawdzić, jak ludzie korzystają z prototypu, opublikowana wersja wysyła do PostHog
+          (serwery w Unii Europejskiej) anonimowe zdarzenia: które widoki otwierasz oraz w które
+          przyciski i linki klikasz. Zdarzenie zawiera etykietę przycisku, adres widoku bez
+          parametrów wyszukiwania, czas oraz typ przeglądarki i urządzenia.
+        </p>
+        <p>
+          Nie wysyłamy tego, co wpisujesz w pola formularzy, ani treści aplikacji, notatek, CV i
+          imion kandydatów. Nie nagrywamy sesji. Projekt PostHog nie zapisuje adresu IP.
+        </p>
+        <p>
+          Statystyki nie używają plików cookie ani pamięci przeglądarki. Anonimowy identyfikator
+          istnieje tylko do odświeżenia lub zamknięcia strony, więc kolejnych wizyt nie łączymy ze
+          sobą.
+        </p>
       </div>
     </section>
   );

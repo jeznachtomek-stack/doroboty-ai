@@ -8,7 +8,7 @@ The readiness audit and its evidence live in [production-readiness.html](product
 
 1. Work on a branch (for Q4.1: `q4-1-production-readiness`, which contains P9 and the Miami design system). Run `./scripts/verify` (or the same checks in CI) before asking for review.
 2. Push the branch to GitHub and open a pull request into `main`. CI (`.github/workflows/ci.yml`) runs the full gate, including browser journeys, on the pull request. Merge only when it is green.
-3. Vercel project (first time only): import the GitHub fork, framework preset Vite, build command `npm run build`, output directory `dist`, production branch `main`. No environment variables are needed. Node.js 24 comes from `engines.node` in package.json.
+3. Vercel project (first time only): import the GitHub fork, framework preset Vite, build command `npm run build`, output directory `dist`, production branch `main`. Environment variables (Production): `VITE_POSTHOG_KEY` (PostHog project API key, public by design) and `VITE_POSTHOG_HOST` (`https://eu.i.posthog.com`); they are read at build time, so redeploy after changing them. Without them the site works and sends no analytics. Node.js 24 comes from `engines.node` in package.json.
 4. Merging into `main` creates the production deployment. The public link is the project's production domain (`<project>.vercel.app`). Do not share preview links: Vercel protects them with Vercel Authentication by default, so visitors would be asked to log in.
 5. Note the deployment's commit SHA in Vercel (Deployments → the production entry). That SHA identifies the released version.
 
@@ -21,6 +21,7 @@ Use a private browser window (not logged in to Vercel), first on a computer, the
 3. `#/auth/sign-in` → enter as Anna Kowalska → apply for an offer → the application appears under "Moje aplikacje".
 4. Enter as Karolina (employer) → "Kandydaci" → open a candidate and move them to "Kolejny etap" → "Zobacz ofertę kolejnej rekrutacji" opens the P9 offer → "Rezerwuję i płacę zaliczkę" → confirm → the reservation confirmation appears (payment is simulated).
 5. Reload the page: the changes are still there. `#/?debug=crash` shows the recovery screen ("Ta strona przestała działać"), not a blank page.
+6. Analytics: PostHog → Activity → Live shows the `$pageview` and the `$autocapture` click from the production address within a minute.
 
 Roll back (section 3) if the link asks for a login, the home page or offer list does not render, or step 3 or 4 cannot be completed. Cosmetic issues are fixed with a normal follow-up release.
 
@@ -42,4 +43,4 @@ For the very first release there is nothing to roll back to: fix forward, or tem
 4. A visitor stuck with broken local data: "Pobierz moje dane" on the recovery screen keeps a copy; then Settings → "Resetuj scenariusz" or clear this site's data in the browser.
 5. Tell course participants in the course channel what happened and when it is fixed.
 
-Errors are not reported to the owner automatically yet. Error reporting arrives with PostHog in Q4.3; until then problems reach the owner through participants.
+Errors are not reported to the owner automatically yet: PostHog (Q4.3) collects usage only, with exception capture off. Until error reporting is agreed, problems reach the owner through participants.
