@@ -9,3 +9,5 @@ artifacts/
 .env*
 !.env.example
 npm-debug.log*
+# Files the Claude desktop app saves from chats (screenshots, previews); not part of the project.
+Claude outputs/

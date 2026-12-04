@@ -52,6 +52,7 @@ describe("privacy-safe URLs", () => {
     );
     expect(first?.properties).toMatchObject({
       $current_url: `${BASE}#/oferty`,
+      $pathname: "/oferty",
       $referrer: `${BASE}#/`,
       $prev_pageview_url: `${BASE}#/app`,
       hash_route: "/oferty",
@@ -62,7 +63,14 @@ describe("privacy-safe URLs", () => {
     expect(beforeSend(event("$autocapture", `${BASE}#/oferty?q=inna`))?.properties.hash_route).toBe(
       "/oferty",
     );
-    expect(beforeSend(event("$pageview", `${BASE}#/oferty/ai-pm`))).not.toBeNull();
+    const next = beforeSend(
+      event("$pageview", `${BASE}#/oferty/ai-pm`, { $pathname: "/", $prev_pageview_pathname: "/" }),
+    );
+    expect(next?.properties).toMatchObject({
+      $pathname: "/oferty/ai-pm",
+      $prev_pageview_pathname: "/oferty",
+      hash_route: "/oferty/ai-pm",
+    });
     expect(beforeSend(null)).toBeNull();
   });
 });

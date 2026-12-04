@@ -35,7 +35,12 @@ export function sanitizeUrl(url: string) {
 
 const URL_PROPERTY = /(^\$referrer$|url$)/i;
 
-/** Removes query strings from URL properties, adds `hash_route` and drops repeated pageviews. */
+/**
+ * Removes query strings from URL properties, adds `hash_route` and drops repeated pageviews.
+ * The app uses hash routing, so the browser path is always `/`. PostHog's Activity, web analytics
+ * and paths read `$pathname`, so it is set to the hash route (`/oferty`), otherwise every view
+ * would look like the home page.
+ */
 export function createBeforeSend() {
   let lastPageviewRoute: string | null = null;
   return (event: CaptureResult | null): CaptureResult | null => {
@@ -47,6 +52,9 @@ export function createBeforeSend() {
     const current = properties.$current_url;
     const route = typeof current === "string" ? hashRoute(current) : "/";
     properties.hash_route = route;
+    properties.$pathname = route;
+    if ("$prev_pageview_pathname" in properties && lastPageviewRoute)
+      properties.$prev_pageview_pathname = lastPageviewRoute;
     event.properties = properties;
     if (event.event === "$pageview") {
       // A filter change rewrites only the query of the hash: same route, not a new page.
